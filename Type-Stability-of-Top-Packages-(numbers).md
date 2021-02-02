@@ -1,4 +1,4 @@
-# First results on top-10 packages
+# First results (2021 01 09)
 
 |package              |instances|stable|generic|undef|fail|
 |---------------------|---------|------|-------|-----|----|
