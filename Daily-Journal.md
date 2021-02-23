@@ -1,5 +1,17 @@
 # Feb 2020
 
+## 2021-02-23
+
+Things I'd like to try at the moment:
+
+* generate graphs of possible correlations with stability programmatically
+
+* learn to count jumps to test the control-flow vs. stability conjecture
+
+* cleanup latex so that we don't have garbage in metadata
+
+* work on formalism
+
 ## 2021-02-16
 
 * Fixed constructors issue (again) 6fec7a2
