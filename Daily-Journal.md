@@ -4,7 +4,7 @@
 
 Things I'd like to try at the moment:
 
-* [ ] cleanup latex so that we don't have garbage in metadata
+* [x] cleanup latex so that we don't have garbage in metadata
 
   Annoying. It break things because of redefinition of `\empty`. Bisection was slow and painful :-(
   At least, I learned a bit how to latex in emacs. Also, how to magit there.
