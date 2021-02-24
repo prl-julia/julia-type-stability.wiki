@@ -4,13 +4,21 @@
 
 Things I'd like to try at the moment:
 
-* generate graphs of possible correlations with stability programmatically
+* [ ] cleanup latex so that we don't have garbage in metadata
 
-* learn to count jumps to test the control-flow vs. stability conjecture
+  Annoying. It break things because of redefinition of `\empty`. Bisection was slow and painful :-(
+  At least, I learned a bit how to latex in emacs. Also, how to magit there.
 
-* cleanup latex so that we don't have garbage in metadata
+* [ ] generate graphs of possible correlations with stability programmatically
 
-* work on formalism
+  Half-way through: I took the wrong package (Plots instead of Gadfly) and now it behaves weird: 
+  don't want to accept a symbol (for a column name) in a variable -- only literally (`:sym`).
+
+
+* [ ] learn to count jumps to test the control-flow vs. stability conjecture
+
+* [ ] work on formalism
+
 
 ## 2021-02-16
 
