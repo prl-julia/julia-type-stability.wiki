@@ -2,6 +2,10 @@
 
 ## 2021-02-23
 
+* More plotting. Solved yesterday's problem with `:sym` passed in a variable -- it [requires wrapping in `cols`](https://github.com/JuliaPlots/StatsPlots.jl/issues/316) (for some reason...).
+
+## 2021-02-23
+
 Things I'd like to try at the moment:
 
 * [x] cleanup latex so that we don't have garbage in metadata
