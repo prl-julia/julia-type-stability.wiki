@@ -1,5 +1,13 @@
 # Feb 2020
 
+* Even more plotting: added titles for pictures (holding package names), created a collage:
+
+  ```
+  montage *.png -geometry 1200x800+0+0 -tile 4x2 all-by-size.png
+  ```
+
+  (`montage` coming from ImageMagick.)
+
 ## 2021-02-23
 
 * More plotting. Solved yesterday's problem with `:sym` passed in a variable -- it [requires wrapping in `cols`](https://github.com/JuliaPlots/StatsPlots.jl/issues/316) (for some reason...).
