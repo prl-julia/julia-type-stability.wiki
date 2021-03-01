@@ -23,7 +23,7 @@ Things I'd like to try at the moment:
   Annoying. It break things because of redefinition of `\empty`. Bisection was slow and painful :-(
   At least, I learned a bit how to latex in emacs. Also, how to magit there.
 
-* [ ] generate graphs of possible correlations with stability programmatically
+* [x] generate graphs of possible correlations with stability programmatically
 
   Half-way through: I took the wrong package (Plots instead of Gadfly) and now it behaves weird: 
   don't want to accept a symbol (for a column name) in a variable -- only literally (`:sym`).
