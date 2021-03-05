@@ -1,5 +1,9 @@
 # Mar 2021
 
+## 2021-03-05
+
+* Changing scatter-plot for histogram.
+
 ## 2021-03-01
 
 * Figuring out what's wrong with Pluto and Gadfly. Failed to. 
