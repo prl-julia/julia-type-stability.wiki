@@ -4,6 +4,8 @@
 
 * Changing scatter-plot for histogram.
 
+* Move CSV printing out of test runner.
+
 ## 2021-03-01
 
 * Figuring out what's wrong with Pluto and Gadfly. Failed to. 
