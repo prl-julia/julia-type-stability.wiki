@@ -2,7 +2,7 @@
 
 ## 2021-03-05
 
-* Changing scatter-plot for histogram.
+* Changing scatter-plot for histogram ([I learned the hard way](https://github.com/JuliaPlots/Plots.jl/issues/147), i.e. reading the bug tracker, what's the difference).
 
 * Move CSV printing out of test runner.
 
