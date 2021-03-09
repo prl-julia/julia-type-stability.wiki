@@ -2,8 +2,9 @@
 
 ## 2021-03-08
 
-*    the pipeline seems to be unstable under parallel execution no matter what. Let's try sequential.
-*    made histograms more granular (added more "bins").
+* the pipeline seems to be unstable under parallel execution no matter what. Let's try sequential.
+  * (not) surprisingly, sequential works just fine!!!
+* made histograms more granular (added more "bins").
 
 ## 2021-03-05
 
