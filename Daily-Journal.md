@@ -1,5 +1,10 @@
 # Mar 2021
 
+## 2021-03-08
+
+*    the pipeline seems to be unstable under parallel execution no matter what. Let's try sequential.
+*    made histograms more granular (added "bins").
+
 ## 2021-03-05
 
 * Changing scatter-plot for histogram ([I learned the hard way](https://github.com/JuliaPlots/Plots.jl/issues/147), i.e. reading the bug tracker, what's the difference).
