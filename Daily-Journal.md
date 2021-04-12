@@ -2,7 +2,7 @@
 
 ## 2021-04-12 `@nospecialize`
 
-A `Method` stores a bitmap marking nospecialized parameters.
+A `Method` stores a bitmap field `nospecialize` marking nospecialized parameters.
 
 # Mar 2021
 
