@@ -1,3 +1,9 @@
+# Apr 2021
+
+## 2021-04-12 `@nospecialize`
+
+A `Method` stores a bitmap marking nospecialized parameters.
+
 # Mar 2021
 
 ## 2021-03-08
