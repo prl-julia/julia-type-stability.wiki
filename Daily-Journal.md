@@ -4,6 +4,13 @@
 
 A `Method` stores a bitmap field `nospecialize` marking nospecialized parameters.
 
+I tried grepped for nospecialized in top-10 packages, there's not much but there's some (3 packages had it).
+I figured connecting results of a grep with results of dynamic analysis will take non-trivial amount of time, so I added this feature into dynamic analysis. Luckily, it was easy to do. Dynamic analysis capture more that just stuff from the packages but also from their dependencies, so there's a bit more of this nospecialized business. (edited) 
+
+I took one package that had it most (both, by static and dynamic measure) -- Plots. I had 33 methods stable out of 75 that had the nonspec marker. This is less of stability comparatively to what we have for this package globally (76% of the methods recorded appear stable).
+
+So far nothing very surprising... (except I learned that you can put @nospecialize as the first statement in the function body -- this will make all params nospecialize. Especially useful, if you have variable number of parameters (...), e.g. Plots use it this way.
+
 # Mar 2021
 
 ## 2021-03-08
