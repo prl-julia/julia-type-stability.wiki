@@ -9,7 +9,11 @@ I figured connecting results of a grep with results of dynamic analysis will tak
 
 I took one package that had it most (both, by static and dynamic measure) -- Plots. I had 33 methods stable out of 75 that had the nonspec marker. This is less of stability comparatively to what we have for this package globally (76% of the methods recorded appear stable).
 
-So far nothing very surprising... (except I learned that you can put @nospecialize as the first statement in the function body -- this will make all params nospecialize. Especially useful, if you have variable number of parameters (...), e.g. Plots use it this way.
+So far nothing very surprising... (except I learned that you can put `@nospecialize` as the first statement in the function body -- this will make all params nospecialize. Especially useful, if you have variable number of parameters (...), e.g. Plots use it this way.
+
+Half of those 75 is either a macro or codegen'ed stuff (e.g. via eval). For macros Julia seem to default on no-specialize (maybe because if can generate a function with most specific types at the call site?), i.e. users don't put the marker, it seems. For codegen, it's all sorts of weird stuff.
+
+Interesting case is `@nospecialize(f::Function)` which makes a lot of sense. Recall that every function has a unique type. So, every higher-order function (receiving a function as an argument) will get a specialized version for every previously unseen argument!
 
 # Mar 2021
 
