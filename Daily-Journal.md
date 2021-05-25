@@ -12,8 +12,16 @@ Conjecture 2: most of interestingly-stable methods (ones that return more than o
 
 Only 11.5% of stable methods (total 8) are interesting (supports conjecture 1) and the most polymorphic ones return only 3 different types. Going over those interesting stable methods in the order of decreasing number of return types:
 
-* `lower` (`src/Writer.jl:43`): is a constructor-wrapping function. 
+1. `lower` ([`src/Writer.jl:43`][JSON-lower-43]): is an identity function modulo wrapping the result into a polymorphic record.  
+
+2. `show_json` ([`src/Writer.jl:43`][JSON-show_json-323]): a printing procedurs with some control-flow inside that makes it finish with different calls; 99% of time it returns either `Nothing` or `Union{}` which are morally equivalent. Once it returns `Bool` which is weird.
+
+3.
+
  
+[JSON-lower-43]: https://github.com/JuliaIO/JSON.jl/blob/v0.21.1/src/Writer.jl#L43
+[JSON-show_json-323]: https://github.com/JuliaIO/JSON.jl/blob/v0.21.1/src/Writer.jl#L323
+
 
 # Apr 2021
 
