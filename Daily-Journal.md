@@ -1,3 +1,20 @@
+# May 2021
+
+## 2021-05-25 "interestingly" stable methods
+
+Observation: stable methods can be divided into two large groups: ones that always return the same type and the rest ones. Same-return type methods seem less interestingly stable. The others, more polymorphic ones, may have something in common. Light inspection suggest that they seem to behave parametrically.
+
+Conjecture 1: most stable methods are uninteresting (always return the same type).
+
+Conjecture 2: most of interestingly-stable methods (ones that return more than one type on different calls) are "parametric" for some definition of this word.
+
+### Inspecting JSON.jl (v0.21.1)
+
+Only 11.5% of stable methods (total 8) are interesting (supports conjecture 1) and the most polymorphic ones return only 3 different types. Going over those interesting stable methods in the order of decreasing number of return types:
+
+* `lower` (`src/Writer.jl:43`): is a constructor-wrapping function. 
+ 
+
 # Apr 2021
 
 ## 2021-04-12 `@nospecialize`
