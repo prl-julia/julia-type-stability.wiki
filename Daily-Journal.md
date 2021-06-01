@@ -1,3 +1,14 @@
+
+# June 2021
+
+## 2021-06-01 more "interestingly" stable methods
+
+Flux package, most polymorphic methods:
+
+1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
+
+
+
 # May 2021
 
 ## 2021-05-25 "interestingly" stable methods
