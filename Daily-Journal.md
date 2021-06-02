@@ -7,6 +7,7 @@ Flux package, most polymorphic methods:
 
 1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
 
+2. `DataLoader` constructor (6 ret types): a polymorphic wrapper.
 
 
 # May 2021
