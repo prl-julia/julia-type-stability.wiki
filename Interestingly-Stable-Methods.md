@@ -6,6 +6,8 @@ For every package several most polymorphic methods -- in terms of number of retu
 
 2. `typecheck_arg` (6): the identity function (typechecking a "simple" value that has the same type in Julia as in their DSL).
 
+3. `compile_dist_with_args` (5): turns one polymorphic struct into another with non-trivial amount of computations.
+
 
 ## Flux (0.11.6)
 
