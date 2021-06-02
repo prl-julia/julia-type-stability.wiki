@@ -7,8 +7,13 @@ Flux package, most polymorphic methods:
 
 1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
 
-2. `DataLoader` constructor (6 ret types): a polymorphic wrapper.
+2. `DataLoader` constructor (6 ret types): a parametric wrapper.
 
+DifferentialEquations
+
+1. `dimension` (56 + 29 r.t.): extracts type info (`dimension(u::Units{U,D}) where {U,D} = D`).
+
+2. `unpack(_args)` (12+12): parametrically reshaping arguments.
 
 # May 2021
 
