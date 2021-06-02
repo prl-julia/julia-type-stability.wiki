@@ -1,0 +1,31 @@
+For every package several most polymorphic methods (in terms of number of return types across all observed calls)
+
+## Flux (0.11.6)
+
+1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
+
+2. `DataLoader` constructor (6 ret types): a parametric wrapper.
+
+## DifferentialEquations (6.16.0)
+
+1. `dimension` (56 + 29 r.t.): extracts type info (`dimension(u::Units{U,D}) where {U,D} = D`).
+
+2. `unpack(_args)` (12+12): parametrically reshaping arguments.
+
+3. `convert` from the `Static` package (9): convert term-holding type into the corresponding term (e.g. turn `Type{StaticInt{42}}` into `StaticInt{42}`).
+
+4. `solution_new_retcode` (8+8): smart constructor.
+
+5. `convert`: overloiading base functions to SIMDed datatypes. Parametric.
+
+## JSON.jl (v0.21.1)
+
+Only 11.5% of stable methods (total 8) are interesting (supports conjecture 1) and the most polymorphic ones return only 3 different types. Going over those interesting stable methods in the order of decreasing number of return types:
+
+1. `lower` ([`src/Writer.jl:43`][JSON-lower-43]): is an identity function modulo wrapping the result into a polymorphic record.  
+
+2. `show_json` ([`src/Writer.jl:43`][JSON-show_json-323]): a printing procedurs with some control-flow inside that makes it finish with different calls; 99% of time it returns either `Nothing` or `Union{}` which are morally equivalent. Once it returns `Bool` which is weird.
+ 
+[JSON-lower-43]: https://github.com/JuliaIO/JSON.jl/blob/v0.21.1/src/Writer.jl#L43
+[JSON-show_json-323]: https://github.com/JuliaIO/JSON.jl/blob/v0.21.1/src/Writer.jl#L323
+
