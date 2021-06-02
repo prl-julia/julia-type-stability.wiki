@@ -1,4 +1,11 @@
-For every package several most polymorphic methods (in terms of number of return types across all observed calls)
+For every package several most polymorphic methods -- in terms of number of return types across all observed calls. This number is given in parenthesis after a method name.
+
+## Gen (0.4.2)
+
+1. `get_values_shallow` + `get_submaps_shallow` (7+5): reshaping a container. Parametric.
+
+2. `typecheck_arg` (6): the identity function (typechecking a "simple" value that has the same type in Julia as in their DSL).
+
 
 ## Flux (0.11.6)
 
