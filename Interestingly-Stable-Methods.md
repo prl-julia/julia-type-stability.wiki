@@ -1,6 +1,6 @@
 For every package several most polymorphic methods -- in terms of number of return types across all observed calls. This number is given in parenthesis after a method name.
 
-## Gen (0.4.2)
+## Gen (v0.4.2)
 
 1. `get_values_shallow` + `get_submaps_shallow` (7+5): reshaping a container. Parametric.
 
@@ -10,13 +10,13 @@ For every package several most polymorphic methods -- in terms of number of retu
 
 [Gen-compile]: https://github.com/probcomp/Gen.jl/blob/v0.4.2/src/modeling_library/dist_dsl/dist_dsl.jl#L50
 
-## Flux (0.11.6)
+## Flux (v0.11.6)
 
 1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
 
 2. `DataLoader` constructor (6 ret types): a parametric wrapper.
 
-## DifferentialEquations (6.16.0)
+## DifferentialEquations (v6.16.0)
 
 1. `dimension` (56 + 29 r.t.): extracts type info (`dimension(u::Units{U,D}) where {U,D} = D`).
 
