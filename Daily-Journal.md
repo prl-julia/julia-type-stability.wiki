@@ -1,7 +1,14 @@
 
 # June 2021
 
-## 2021-06-01 more "interestingly" stable methods
+## 2021-06-02
+
+Many interestingly stable methods are indeed parametric. Main examples are: maps, identities of sort e.g. smart constructors (i.e. wrapping the arguments into an instance of a polymorphic struct).
+
+Several packages are failing since last update (added registering of input and return types): JuMP, Gadfly.
+
+
+## 2021-06-01/02 more "interestingly" stable methods
 
 Flux package, most polymorphic methods:
 
@@ -14,6 +21,12 @@ DifferentialEquations
 1. `dimension` (56 + 29 r.t.): extracts type info (`dimension(u::Units{U,D}) where {U,D} = D`).
 
 2. `unpack(_args)` (12+12): parametrically reshaping arguments.
+
+3. `convert` from the `Static` package (9): convert term-holding type into the corresponding term (e.g. turn `Type{StaticInt{42}}` into `StaticInt{42}`).
+
+4. `solution_new_retcode` (8+8): smart constructor.
+
+5. `convert`: overloiading base functions to SIMDed datatypes. Parametric.
 
 # May 2021
 
