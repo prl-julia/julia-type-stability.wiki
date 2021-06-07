@@ -6,7 +6,11 @@ For every package several most polymorphic methods -- in terms of number of retu
 
 2. `typecheck_arg` (6): the identity function (typechecking a "simple" value that has the same type in Julia as in their DSL).
 
-3. [`compile_dist_with_args`][Gen-compile] (5): turns one polymorphic struct into another with non-trivial amount of computations.
+3. [`compile_dist_with_args`][Gen-compile] (5): turns one polymorphic struct into another with non-trivial amount of computations (!).
+
+4. `get_submaps_shallow` (5): restructuring a data structure into a tuple (hence genericity).
+
+5. `get_return_type` (5): type-level stuff (returns a type of a polymorphic input). 
 
 [Gen-compile]: https://github.com/probcomp/Gen.jl/blob/v0.4.2/src/modeling_library/dist_dsl/dist_dsl.jl#L50
 
