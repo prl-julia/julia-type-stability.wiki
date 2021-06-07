@@ -1,6 +1,12 @@
 
 # June 2021
 
+## 2021-06-07
+
+This issue about printing types from method instances seems relevant to the current problem with `JuMP`:
+
+> ["Error showing value of type: type TypeVar has no field var"](https://github.com/JuliaLang/julia/issues/38195) - error displaying MethodInstance encountered from MathOptInterface
+
 ## 2021-06-02
 
 Many interestingly stable methods are indeed parametric. Main examples are: maps, identities of sort e.g. smart constructors (i.e. wrapping the arguments into an instance of a polymorphic struct).
