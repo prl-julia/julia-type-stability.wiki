@@ -6,14 +6,21 @@ To go:
 * Knet (v1.4.5)
 * Plots (v1.10.6)
 * Pluto (v0.12.21)
-* IJulia (v1.23.2)
 * Gadfly (v1.3.1)
+
+## IJulia (v1.23.2)
+
+One method with 10 return types and all others have only one return types.
+
+* `display_mimestring` (10): a dorm of identity function.
 
 ## Genie (v1.16.0)
 
 No methods with more that 2 return types.
 
 * `secret_token!` (2): a form of identity function. 
+
+* `gvector_to_jl` (2): a conversion/restructuring utility, parametric in the type of contained elements.
 
 ## Gen (v0.4.2)
 
