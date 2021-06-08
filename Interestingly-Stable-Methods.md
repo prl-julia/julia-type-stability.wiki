@@ -1,5 +1,18 @@
 For every package several most polymorphic methods -- in terms of number of return types across all observed calls. This number is given in parenthesis after a method name.
 
+To go:
+
+* JuMP (v0.21.6)
+* Knet (v1.4.5)
+* Plots (v1.10.6)
+* Pluto (v0.12.21)
+* IJulia (v1.23.2)
+* Gadfly (v1.3.1)
+
+## Genie (v1.16.0)
+
+No methods with more that 2 return types.
+
 ## Gen (v0.4.2)
 
 1. `get_values_shallow` + `get_submaps_shallow` (7+5): reshaping a container. Parametric.
