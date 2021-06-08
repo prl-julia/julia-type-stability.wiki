@@ -7,6 +7,8 @@ Implemented a fix for JuMP.
 
 Gadfly and Pluto have no data, so they're next to fix.
 
+Implemented a fix for Gadfly: my bug in the stats logic (some methods don't have the return types metrics because we failed to type-infer).
+
 ## 2021-06-07
 
 This issue about printing types from method instances seems relevant to the current problem with `JuMP`:
