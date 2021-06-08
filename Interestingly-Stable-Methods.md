@@ -13,6 +13,8 @@ To go:
 
 No methods with more that 2 return types.
 
+* `secret_token!` (2): a form of identity function. 
+
 ## Gen (v0.4.2)
 
 1. `get_values_shallow` + `get_submaps_shallow` (7+5): reshaping a container. Parametric.
