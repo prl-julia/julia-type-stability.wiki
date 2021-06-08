@@ -8,11 +8,23 @@ To go:
 * Pluto (v0.12.21)
 * Gadfly (v1.3.1)
 
+## JuMP (v0.21.6)
+
+A greatly polymorphic package (also large): first five stable methods had 19+ return types.
+
+* `MathOptInterface.get` (41+21): a container-operating extraction function, parametric in the type of contained elements.
+
+* `MathOptInterface.map_indices` (29):  a form of identity function.
+
+* `build_constraint` (21): create a polymorphic wrapper.
+
+* `MutableArithmetics.add_mul` (19): generic arithmetic for library-defined types.
+
 ## IJulia (v1.23.2)
 
 One method with 10 return types and all others have only one return types.
 
-* `display_mimestring` (10): a dorm of identity function.
+* `display_mimestring` (10): a form of identity function.
 
 ## Genie (v1.16.0)
 
