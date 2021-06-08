@@ -3,7 +3,9 @@
 
 ## 2021-06-08
 
-Implementing a fix for JuMP.
+Implemented a fix for JuMP.
+
+Gadfly and Pluto have no data, so they're next to fix.
 
 ## 2021-06-07
 
