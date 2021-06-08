@@ -1,6 +1,10 @@
 
 # June 2021
 
+## 2021-06-08
+
+Implementing a fix for JuMP.
+
 ## 2021-06-07
 
 This issue about printing types from method instances seems relevant to the current problem with `JuMP`:
