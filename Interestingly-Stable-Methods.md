@@ -58,6 +58,8 @@ No methods with more that 2 return types.
 
 ## Flux (v0.11.6)
 
+Consider two most-polymorphic methods, as others have 4 or less return types.
+
 1. `extraChain` (7 return types): it's a `map ($ x)` over a tuple, so a parametric method.
 
 2. `DataLoader` constructor (6 ret types): a parametric wrapper.
