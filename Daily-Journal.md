@@ -1,6 +1,10 @@
 
 # June 2021
 
+## 2021-06-09
+
+My plan is to look into JuMP functions and write a report for the past week's findings.
+
 ## 2021-06-08
 
 Implemented a fix for JuMP.
