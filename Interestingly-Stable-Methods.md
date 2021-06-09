@@ -16,9 +16,17 @@ A greatly polymorphic package (also large): first five stable methods had 19+ re
 
 * `MathOptInterface.map_indices` (29):  a form of identity function.
 
-* `build_constraint` (21): create a polymorphic wrapper.
+* `build_constraint` (21+14): create a polymorphic wrapper.
 
-* `MutableArithmetics.add_mul` (19): generic arithmetic for library-defined types.
+* `MutableArithmetics.add_mul` (19+14): generic arithmetic for library-defined types.
+
+* `_functionize` (16): the identity function.
+
+* `MutableArithmetics.sub_mul` (13): same as `add_mul` above.
+
+* `_add_or_set!` (13): a container-operating updating function, parametric in the type of contained elements.
+
+* `promote_operation` (13): type-level computation; in particular, the function returns the type of result of a given operation when applied to arguments of given types, and the method computes the output type of `*` when applied to to `T` (type parameter) (this is, unsurprisingly, `T`).
 
 ## IJulia (v1.23.2)
 
