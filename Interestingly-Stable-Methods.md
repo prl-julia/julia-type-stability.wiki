@@ -2,7 +2,6 @@ For every package several most polymorphic methods -- in terms of number of retu
 
 To go:
 
-* JuMP (v0.21.6)
 * Knet (v1.4.5)
 * Plots (v1.10.6)
 * Pluto (v0.12.21)
