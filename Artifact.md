@@ -6,8 +6,8 @@ The artifact involves processing a lot of Julia packages. This is a bit challeng
 
 * and running the whole pipeline sequentially for 1K packages would probably take a week or something...
 
-So far I was using the separate-depot approach. But that eats incredible amounts of space: ~ 1Gb per depot, turning into ~1.5Tb. This is impossible to package into an artifact. There are two ways forward, it seems:
+So far I was using the separate-depot approach. But that eats incredible amounts of space: ~ 1Gb per depot for one package (before running tests), turning into ~1.5Tb (after tests). This is impossible to package into an artifact. There are two ways forward, it seems:
 
-1. Don't use separate depots.
+1. Don't use separate depots. One common depot after tests for 10 packages is 2.6 Gb.
 
 2. Make artifact evaluators run code that will reconstruct those depot for them locally.
