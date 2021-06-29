@@ -1,13 +1,23 @@
-The artifact involves processing a lot of Julia packages. This is a bit challenging because of several reasons:
+# Inner workings
+
+The artifact involves processing a lot of Julia packages. My desire was to prepare all packages locally so that the reviewer will not need Internet even. I haven't succeeded in that so far. Here is my explanation.
+
+First, background. Package management is generally tricky because of several reasons:
 
 * Julia's package manager `Pkg` is known to be slow ([see this discussion for an example](https://discourse.julialang.org/t/why-is-the-update-of-the-registries-so-slow/28659))
 
-* it is also not re-entrant (lost the link to the relevant GH issue :-() meaning that running it from multiple processes leads to races if not set up a **completely isolated "depot"** (a place in the file system where it stores all its guts),
+* it is also not re-entrant (lost the link to the relevant GH issue :-() meaning that running it from multiple processes leads to races if not set up a **completely isolated "depot"** (a place in the file system where Julia stores all its metadata including package-related things),
 
 * and running the whole pipeline sequentially for 1K packages would probably take a week or something...
 
-So far I was using the separate-depot approach. But that eats incredible amounts of space: ~ 1Gb per depot for one package (before running tests), turning into ~1.5Tb (after tests). This is impossible to package into an artifact. There are two ways forward, it seems:
+So far I was using the separate-depot approach: it allows to use parallelism. That eats large amounts of space though: ~ 1Gb per depot for one package (before running tests), turning into ~1.5Tb (after tests). 
 
-1. Don't use separate depots. One common depot after tests for 10 packages is 2.6 Gb.
+Another idea was to not use separate depots, but instead construct one depot sequentially and then run the pipeline in parallel with the constructed depot. One common depot for 10 packages is 2.6 Gb. How much it will take for 1K pakackes?... I learned there's an obstacle for this approach anyway, in that it doesn't account for test dependencies (package test suite can declare its own dependencies; there doesn't seem to be an easy way to prepare those ahead of time). So, this will probably fail again because of the re-entrancy problem.
 
-2. Make artifact evaluators run code that will reconstruct those depot for them locally.
+So the separate-depot parallel approach seems most viable at the moment. If add on top of it the idea of removing depot's right after processing each corresponding package (surprisingly I only came up with this idea on the last week), this will not even require 1.5 Tb of storage from the reviewer (good!).
+
+There may be a another way though, that could allow us prepare all packages locally with reasonable space consumption - that is by creating a local Julia Registry. Registry is a server (can  run locally) that Package manager talks to when it tries to find required package. I wasn't able to figure out how to do that, and I'm not sure it's even possible without computing the transitive closure of our dependencies "manually" (well, by writing custom code that would do that, of course). I deemed that infeasible in the given time constraints.
+
+# Packaging
+
+I've been using VirtualBox-based solutions for many years, including for artifact of our subtyping paper on OOPSLA '18. Over years I came to conclusion that its too much of space and clunky interface between host and guest. These days cool kids use Docker and I think I can use it too. This alone will shrink space requirement an order of magnitude.
