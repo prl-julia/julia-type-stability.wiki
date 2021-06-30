@@ -75,19 +75,21 @@ We suggest using Docker to make sure the artifact won't harm the host system. Th
 
 ### Kick The Tire
 
+We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
+
 1. [Optional, apply if Isolation is desired]  
    Start a Docker container with Nix installed by executing the following in the root directory of the artifact:
    `docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"`
 
-   Note 1: the `docker` command may require root on your system. We assume that you know how to use Docker on your system.
+   Note 1: running the `docker` command may require root privileges on your system. We assume that you know how to use Docker on your system.
 
-   Note 2: `"$PWD"` expand to the path of the current directory in most shells. If not, please use equivalent command for your shell or type in the path manually. 
+   Note 2: `"$PWD"` expand to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually. 
 
 2. [Optional, apply if Reproducibility via Nix is desired]  
    Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
    Enter Nix shell, which  will bring all the dependencies in, by executing `nix-shell` in the shell.
 
-3. [Sanity CHecking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
+3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
 ---
 
