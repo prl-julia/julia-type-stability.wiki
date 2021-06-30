@@ -76,7 +76,7 @@ We suggest using Docker to make sure the artifact won't harm the host system. Th
 ### Kick The Tire
 
 1. [Optional, if Isolation is desired / Nix is not on the host system]  
-   Start a Docker container with Nix installed by executiong the following in the root directory of the artifact:
+   Start a Docker container with Nix installed by executing the following in the root directory of the artifact:
    `docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"`
 
    This will take a little while to pull the Docker image with Nix.
