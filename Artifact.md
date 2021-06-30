@@ -1,20 +1,34 @@
 ## Todo
 
-* Readme
+* [ ] Test with `Julia 1.5.4` and `nix-shell --pure`
 
-* Test with `Julia 1.5.4` and `nix-shell --pure`
+* [ ] Implement depot removal (guarded by parameter) 
 
-* Comments and refactorings
+* [ ] Readme (see also [Documentation](#documentation) section below)
 
-* Compute stats with code not with Excel
+* [ ] Comments 
+
+* [ ] Compute stats with code not with Excel
 
 
 Time permits:
 
-* How to setup a local registry of packages so that the results can be repro offline
+* [ ] Refactor methods > 15 locs
 
+* [ ] check if a local registry of packages could allow for offline execution
 
-## History
+## Documentation
+
+### Expected Warnings
+
+AEC guidelines suggest mentioning expected warnings in the README, so I should make a mention of the notorious
+
+```
+WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test_code), String) in module Operations at /buildworker/worker/package_linux64/build/usr/share/julia/stdlib/v1.5/Pkg/src/Operations.jl:1316 overwritten in module Stability at /home/artem/stability/repo/Stability/src/pkg-test-override.jl:6.
+  ** incremental compilation may be fatally broken for this module **
+```
+
+## Rationale
 
 ### Inner workings
 
