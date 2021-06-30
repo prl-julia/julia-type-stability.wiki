@@ -1,4 +1,22 @@
-## Inner workings
+## Todo
+
+* Readme
+
+* Test with `Julia 1.5.4` and `nix-shell --pure`
+
+* Comments and refactorings
+
+* Compute stats with code not with Excel
+
+
+Time permits:
+
+* How to setup a local registry of packages so that the results can be repro offline
+
+
+## History
+
+### Inner workings
 
 The artifact involves processing a lot of Julia packages. My desire was to prepare all packages locally so that the reviewer will not need Internet even. I haven't succeeded in that so far. Here is my explanation.
 
@@ -18,7 +36,7 @@ So the separate-depot parallel approach seems most viable at the moment. If add 
 
 There may be a another way still; one that could allow us prepare all packages locally with reasonable space consumption -- that is by creating a local Julia Registry. Registry is a server (can run locally) that Package manager talks to when it tries to find the required package. Essentially it implements the mapping from package names to their locations (usually on the web but my understanding is that it can be locally too). I wasn't able to figure out how to set it up yet. Also I'm afraid this will require computing the transitive closure of our dependencies "manually" (well, by writing custom code that would do that, of course). I deemed this path infeasible in the given time constraints.
 
-## Packaging
+### Packaging
 
 I've been using VirtualBox-based solutions for many years, including for artifact of our subtyping paper on OOPSLA '18. Over years I came to conclusion that its too much of space and clunky interface between host and guest. These days cool kids use Docker and I think I can use it too. This alone will shrink space requirement an order of magnitude: from several Gb to several hundreds Mb.
 
