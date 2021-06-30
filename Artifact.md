@@ -69,20 +69,20 @@ Our artifact has modest dependencies and in theory can be tested by manually ins
 
 To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the project. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
 
-### Isolation
+### Isolation and Nix Dependency
 
 We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix.
 
 ### Kick The Tire
 
-1. [Optional, if Isolation is desired / Nix is not on the host system]  
+1. [Optional, apply if Isolation is desired]  
    Start a Docker container with Nix installed by executing the following in the root directory of the artifact:
    `docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"`
 
    This will take a little while to pull the Docker image with Nix.
 
-2. [Optional if not using Docker and not using Nix, i.e. installing the dependencies manually on your system]  
-   Make sure the artifact files are in your current directory in the shell session.
+2. [Optional, apply if Reproducibility via Nix is desired]  
+   Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
    Enter Nix shell, which  will bring all the dependencies in, by executing `nix-shell` in the shell.
 
 3. Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
