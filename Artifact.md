@@ -71,7 +71,7 @@ To make sure the version of dependencies are the same as we used, and also to au
 
 ### Isolation and Nix Dependency
 
-We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix.
+We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix. In theory, you could use Docker image without Nix and get all dependencies there manually. But we don't discuss this configuration because Docker+Nix seems like a strictly better option.
 
 ### Kick The Tire
 
@@ -79,13 +79,15 @@ We suggest using Docker to make sure the artifact won't harm the host system. Th
    Start a Docker container with Nix installed by executing the following in the root directory of the artifact:
    `docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"`
 
-   This will take a little while to pull the Docker image with Nix.
+   Note 1: the `docker` command may require root on your system. We assume that you know how to use Docker on your system.
+
+   Note 2: `"$PWD"` expand to the path of the current directory in most shells. If not, please use equivalent command for your shell or type in the path manually. 
 
 2. [Optional, apply if Reproducibility via Nix is desired]  
    Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
    Enter Nix shell, which  will bring all the dependencies in, by executing `nix-shell` in the shell.
 
-3. Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
+3. [Sanity CHecking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
 ---
 
