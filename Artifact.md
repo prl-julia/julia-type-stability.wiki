@@ -55,7 +55,7 @@ WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test
 
 ## Running Artifact
 
-Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure to make it a) reproducible (via Nix package manager), b) isolated from the host system (via Docker). Still, both of these pieces optional.
+Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure to make it a) reproducible (via Nix package manager), b) isolated from the host system (via Docker). Still, both of these pieces are optional.
 
 ### Dependencies
 
@@ -83,7 +83,7 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
    Note 1: running the `docker` command may require root privileges on your system. We assume that you know how to use Docker on your system.
 
-   Note 2: `"$PWD"` expand to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually. 
+   Note 2: `"$PWD"` expands to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually. 
 
 2. [Optional, apply if Reproducibility via Nix is desired]  
    Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
