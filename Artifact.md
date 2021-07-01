@@ -87,7 +87,7 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
 2. [Optional, apply if Reproducibility via Nix is desired]  
    Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
-   Enter Nix shell, which  will bring all the dependencies in, by executing `nix-shell` in the shell.
+   From there, enter the Nix shell by executing `nix-shell` in the shell. Nix shell is a bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `"$PATH`).
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
