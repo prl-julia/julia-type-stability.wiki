@@ -31,6 +31,7 @@ This should be as 1-to-1 as possible. Here's the list of things from the paper w
 
 1. Table 2 (The Table from Sec 5):
 
+   * the package list (either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
    * `scripts/proc_package_parallel.sh ../top-10-ver.txt`
    * `scripts/pkgs-report.sh`
 
@@ -40,7 +41,11 @@ This should be as 1-to-1 as possible. Here's the list of things from the paper w
    * Remove nospec and (maybe?) fail column
    * Add calculated instance per method column.
 
-2. Fig. 10 (st/gr heat map from Sec 5)
+2. Table 1 of Sec 5 (data about 1K packages).  
+
+   This should be similar to previous: `proc_package_parallel.sh` + some stats counting  w/o Excel.
+
+3. Fig. 10 (st/gr heat map from Sec 5)
 
    * `scripts/plot.sh` ??? (TODO)
 
@@ -53,9 +58,15 @@ WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test
   ** incremental compilation may be fatally broken for this module **
 ```
 
-## Running Artifact
+---
 
-Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure to make it a) reproducible (via Nix package manager), b) isolated from the host system (via Docker). Still, both of these pieces are optional.
+_Below are sketches for the artifact README_
+
+## Seting Up Environment
+
+Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure: a) automatic dependency management (via the Nix package manager), b) isolation from the host system (via Docker). Still, both of these pieces are optional.
+
+We first expand a little more on the setup and then provide the sequence of steps that get you there.
 
 ### Dependencies
 
@@ -65,15 +76,15 @@ Our artifact has modest dependencies and in theory can be tested by manually ins
 
 * `timeout` from GNU coreutils
 
-### Reproducibility
+### Dependency Management via Nix
 
 To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the project. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
 
-### Isolation and Nix Dependency
+### Isolation Plus Nix Dependency
 
-We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix. In theory, you could use Docker image without Nix and get all dependencies there manually. But we don't discuss this configuration because Docker+Nix seems like a strictly better option.
+We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
 
-### Kick The Tire
+### Steps To Setup
 
 We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
 
@@ -85,15 +96,20 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
    Note 2: `"$PWD"` expands to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually. 
 
-2. [Optional, apply if Reproducibility via Nix is desired]  
-   Make sure the artifact files are in your current directory in the shell session (e.g. by executing `ls` in the shell).
-   From there, enter the Nix shell by executing `nix-shell`. Nix shell is a bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `$PATH`).
+2. [Optional, apply if Dependency Management is desired]  
+   Make sure the artifact files are in the current directory in your shell session (e.g. by executing `ls` in the shell).
+   From there, enter the Nix shell by executing `nix-shell`. Nix shell is a Bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `$PATH`).
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
 ---
 
-Below is a more involved discussion of our choises. Kept here mostly for historical reasons.
+_Below is a more involved discussion of our choices. Kept here mostly for historical reasons._
+
+### Reproducibility v2
+
+Below (under "Inner workings") are first thought on how to make results of package analysis more predictable. Today (July 2nd) I had another thought "interesting" thought. Put it simply: `Pkg` will hopefully get me exactly the same code if I package `Manifest.toml` (and `Project.toml` for convinience) in the artifact. Testing now.
+
 
 ### Inner workings
 
