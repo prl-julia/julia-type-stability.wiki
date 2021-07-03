@@ -64,6 +64,8 @@ _Below are sketches for the artifact README_
 
 ## Seting Up Environment
 
+**tldr;** you need to have Docker. Jump to [Steps To Setup](#steps-to-setup) below and don't skip optional steps, if you don't want to get into details of the setup.
+
 Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure: a) automatic dependency management (via the Nix package manager), b) isolation from the host system (via Docker). Still, both of these pieces are optional.
 
 We first expand a little more on the setup and then provide the sequence of steps that get you there.
@@ -80,7 +82,7 @@ We first expand a little more on the setup and then provide the sequence of step
 
 To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the project. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
 
-### Isolation Plus Nix Dependency
+### Isolation Plus Nix Dependency via Docker
 
 We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
 
