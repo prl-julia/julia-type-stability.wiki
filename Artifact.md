@@ -8,6 +8,8 @@
 
 * [ ] Comments 
 
+* [ ] Timings 
+
 * [ ] Compute stats with code not with Excel
 
 
