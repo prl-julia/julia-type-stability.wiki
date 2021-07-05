@@ -51,12 +51,24 @@ This should be as 1-to-1 as possible. Here's the list of things from the paper w
 
 ### Expected Warnings
 
-AEC guidelines suggest mentioning expected warnings in the README, so I should make a mention of the notorious
+AEC guidelines suggest mentioning expected warnings in the README, so here are they.
 
-```
-WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test_code), String) in module Operations at /buildworker/worker/package_linux64/build/usr/share/julia/stdlib/v1.5/Pkg/src/Operations.jl:1316 overwritten in module Stability at /home/artem/stability/repo/Stability/src/pkg-test-override.jl:6.
-  ** incremental compilation may be fatally broken for this module **
-```
+1. During package analysis (`proc_package_parallel.sh`) Julia warns about us overriding its test-suite functionality. This is fine because that appeared to be the most convenient way to do it.
+
+    ```
+    WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test_code), String) in module Operations at /buildworker/worker/package_linux64/build/usr/share/julia/stdlib/v1.5/Pkg/src/Operations.jl:1316 overwritten in module Stability at /home/artem/stability/repo/Stability/src/pkg-test-override.jl:6.
+      ** incremental compilation may be fatally broken for this module **
+    ```
+
+2. GNU parallel wants to be cited and prints the following message unless you run it dry with the `--citation` flag first. It is safe to ignore.
+
+    ```
+    Academic tradition requires you to cite works you base your article on.
+    If you use programs that use GNU Parallel to process data for an article
+    ...
+    Come on: You have run parallel 13 times. Isn't it about time 
+    you run 'parallel --citation' once to silence the citation notice?
+    ```
 
 ---
 
