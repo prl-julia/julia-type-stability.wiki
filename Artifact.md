@@ -1,6 +1,6 @@
 ## Todo
 
-* [x] Test with `Julia 1.5.4` and `nix-shell --pure`
+* [x] ~~Test with `Julia 1.5.4` and `nix-shell --pure`~~
 
 * [ ] Implement depot removal (guarded by parameter) 
 
