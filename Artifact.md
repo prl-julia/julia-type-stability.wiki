@@ -23,7 +23,14 @@ Time permits:
 
 AEC guidelines suggest adding approximate timings for all operations. 
 
-Our hardware specs: ?
+First, our hardware specs:
+
+- 32 Intel (Skylake) CPUs (speed up our experiments quite a bit: we use GNU parallel)
+- 64 Gb RAM (shouldn't be critical to the experiment)
+
+- Reproducing Table 1 (1K packages): TODO
+- Reproducing Table 2 (10 packages): TODO
+- Reproducing Fig. 10 (heat maps): TODO (< 5 minutes?)
 
 ### Mapping Between Paper and Shell Commands
 
