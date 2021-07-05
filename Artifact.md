@@ -23,7 +23,7 @@ Time permits:
 
 AEC guidelines suggest adding approximate timings for all operations. 
 
-First, our hardware specs:
+First, our hardware specs. We run experiments in a virtualized environment on server hardware:
 
 - 32 Intel (Skylake) CPUs (speed up our experiments quite a bit: we use GNU parallel)
 - 64 Gb RAM (shouldn't be critical to the experiment)
