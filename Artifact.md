@@ -53,7 +53,7 @@ First, our hardware specs. We run experiments in a virtualized environment on se
 
 - 64 Gb RAM -- shouldn't be critical to the experiment, but the more CPUs you have the more memory you need (our 32 CPUs consumed 15 Gb at some point)
 
-- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take significant amounts; on our hardware it took about 400 Gb at some point.
+- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take significant amounts; on our hardware it took about 400 Gb at some point. For a typical desktop setup, e.g., 8 CPUs, we would expect about 100 Gbs could be consumed.
 
 Using that hardware we get:
 
