@@ -65,9 +65,9 @@ These numbers, again, are heavily dependent on the number of CPUs available on t
 
 ### Expected Warnings
 
-AEC guidelines suggest mentioning expected warnings in the README, so here are they.
+AEC guidelines suggest mentioning expected warnings in the README.
 
-1. During package analysis (`proc_package_parallel.sh`) Julia warns about us overriding its test-suite functionality. This is fine because that appeared to be the most convenient way to do it.
+1. During package analysis (e.g. reproducing Tables 1 and 2) Julia warns about us overriding its test-suite functionality. This is fine because that appeared to be the most convenient way of gathering statistics we need.
 
     ```
     WARNING: Method definition gen_test_code##kw(Any, typeof(Pkg.Operations.gen_test_code), String) in module Operations at /buildworker/worker/package_linux64/build/usr/share/julia/stdlib/v1.5/Pkg/src/Operations.jl:1316 overwritten in module Stability at /home/artem/stability/repo/Stability/src/pkg-test-override.jl:6.
@@ -84,7 +84,7 @@ AEC guidelines suggest mentioning expected warnings in the README, so here are t
     you run 'parallel --citation' once to silence the citation notice?
     ```
 
-3. The main body of the experiment for Tables 1 and 2 uses Julia Package manager to get and run tests of various Julia packages. The package manager as well as test suites are rather verbose so expect a lot of text on the screen. Some tests will fail, but this is expected: the idea is that no matter of test outcome some Julia code will be compiled during test's run and this code we can analyze analyze anyway. 
+3. The main body of the experiment for Tables 1 and 2 uses Julia Package manager to get and run tests of various Julia packages. The package manager as well as test suites are rather verbose so expect a lot of text on the screen. Some tests will fail, but this is expected: the idea is that no matter what the outcome of test is, some Julia code will be compiled during the test, and this code we can analyze anyway. 
 
 Some test suites among 1000 packages considered will fail fatally for various reasons (usually, dependencies-related). As noted in the paper, Section 5.1 (Methodology) we had over seven hundred test suites produced results that we could analyze.
 
@@ -98,7 +98,7 @@ We first expand a little more on the setup and then provide the sequence of step
 
 ### Dependencies
 
-* Julia v1.5.? (TODO: 3 or 4?)
+* Julia v1.5.4
 
 * GNU parallel
 
@@ -106,37 +106,39 @@ We first expand a little more on the setup and then provide the sequence of step
 
 ### Dependency Management via Nix
 
-To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the project. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
+To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the artifact. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
 
 ### Isolation Plus Nix Dependency via Docker
 
 We suggest using Docker to avoid unexpected interactions with the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes in the artifact's real estate). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
 
-### Steps To Setup Environment
+### Steps To Setup
 
 We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
 
 1. [Optional, apply if Isolation is desired]  
    Start a Docker container with Nix installed by executing the following in the root directory of the artifact:
-   `docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"`
+
+   ```docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"```
 
    Note 1: running the `docker` command may require root privileges on your system. We assume that you know how to use Docker on your system.
 
-   Note 2: `"$PWD"` expands to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually. 
+   Note 2: `"$PWD"` expands to the path of the current directory in most shells. You can check it with `echo "$PWD"`. If not, please use equivalent command for your shell or type in the path manually.
+
+   Note 3 for Windows and MacOS users: note that Docker is sometimes reported to be slow with file operations concerning bind mounts (that's the `-v` flag) on these platforms. If you happen to use them and want to reproduce the experiment on 1000 packages, you may be better off with applying this manual inside a virtual machine with some Linux installation. Getting a Linux VM is not covered here because it's assumed to be a common knowledge by now.
 
 2. [Optional, apply if Dependency Management is desired]  
    Make sure the artifact files are in the current directory in your shell session (e.g. by executing `ls` in the shell).
-   From there, enter the Nix shell by executing `nix-shell`. Nix shell is a Bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `$PATH`).
+   From there, enter the Nix shell by executing `nix-shell --pure`. Nix shell is a Bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `$PATH`).
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
 ### Reproducing Results from Section 5
 
-
 1. Table 2 (The 10-packages table from Section 5):
 
    * the package list (either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
-   * `scripts/proc_package_parallel.sh ../top-10-ver.txt`
+   * `scripts/proc_package_parallel.sh ../top-10.txt`
    * `scripts/pkgs-report.sh`
 
    Output is in `report.csv` which is still not quite close to Table 2, as it needs:
@@ -147,7 +149,7 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
 2. Table 1 of Sec 5 (data about 1K packages).  
 
-   This should be similar to previous: `proc_package_parallel.sh` + some stats counting  w/o Excel.
+   This should be similar to previous: `proc_package_parallel.sh`.
 
 3. Fig. 10 (st/gr heat map from Sec 5)
 
