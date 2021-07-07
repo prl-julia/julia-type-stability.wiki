@@ -133,7 +133,7 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
-### Reproducing Results from Section 5
+## Reproducing Results from Section 5
 
 1. Table 2 (The 10-packages table from Section 5):
 
