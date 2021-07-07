@@ -19,7 +19,29 @@ Time permits:
 
 * [ ] check if a local registry of packages could allow for offline execution
 
-## Documentation
+_Below is a draft for artifact's README_
+
+---
+
+## Scope
+
+This artifact aims for two things:
+
+* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21
+
+* give an idea on how to get stability stats for some Julia code (be it a function, module or package) in the interactive mode.
+
+There are for parts for this document:
+
+1. Metadata about our artifact and experiment as suggested by AEC Guidelines.
+
+2. Directions on how to setup the environment to run our artifact.
+
+3. Reproducing results from Section 5 of the paper.
+
+4. Some examples of interactive usage.
+
+## Metadata
 
 ### Timings
 
@@ -27,9 +49,11 @@ AEC guidelines suggest adding approximate timings for all operations.
 
 First, our hardware specs. We run experiments in a virtualized environment on server hardware:
 
-- 32 Intel (Skylake) CPUs -- speed up our experiments quite a bit (GNU parallel)
+- 32 Intel (Skylake) CPUs -- speed up our experiments quite a bit (neaerly linear thanks to GNU parallel)
+
 - 64 Gb RAM -- shouldn't be critical to the experiment, but the more CPUs you have the more memory you need (our 32 CPUs consumed 15 Gb at some point)
-- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take more a lot; on our hardawre it took about 400 Gb at some point.
+
+- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take significant amounts; on our hardware it took about 400 Gb at some point.
 
 Using that hardware we get:
 
@@ -37,31 +61,7 @@ Using that hardware we get:
 - Reproducing Table 2 (10 packages): 20 mins
 - Reproducing Fig. 10 (heat maps): TODO (< 5 minutes?)
 
-These numbers, again, are heavily dependent on the number of CPUs available on the system.
-
-### Mapping Between Paper and Shell Commands
-
-This should be as 1-to-1 as possible. Here's the list of things from the paper with what they (can) map to  .
-
-1. Table 2 (The Table from Sec 5):
-
-   * the package list (either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
-   * `scripts/proc_package_parallel.sh ../top-10-ver.txt`
-   * `scripts/pkgs-report.sh`
-
-   Output is in `report.csv` which is still not quite close to Table 2, as it needs:
-
-   * Percentages (instead of absolute numbers) for stable/grounded/varargs columns
-   * Remove nospec and (maybe?) fail column
-   * Add calculated instance per method column.
-
-2. Table 1 of Sec 5 (data about 1K packages).  
-
-   This should be similar to previous: `proc_package_parallel.sh` + some stats counting  w/o Excel.
-
-3. Fig. 10 (st/gr heat map from Sec 5)
-
-   * `scripts/plot.sh` ??? (TODO)
+These numbers, again, are heavily dependent on the number of CPUs available on the system. 
 
 ### Expected Warnings
 
@@ -83,10 +83,6 @@ AEC guidelines suggest mentioning expected warnings in the README, so here are t
     Come on: You have run parallel 13 times. Isn't it about time 
     you run 'parallel --citation' once to silence the citation notice?
     ```
-
----
-
-_Below are sketches for the artifact README_
 
 ## Seting Up Environment
 
@@ -110,9 +106,9 @@ To make sure the version of dependencies are the same as we used, and also to au
 
 ### Isolation Plus Nix Dependency via Docker
 
-We suggest using Docker to make sure the artifact won't harm the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
+We suggest using Docker to avoid unexpected interactions with the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes in the artifact's real estate). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
 
-### Steps To Setup
+### Steps To Setup Environment
 
 We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
 
@@ -129,6 +125,30 @@ We mark the first two steps as optional but the simplest and most likely to succ
    From there, enter the Nix shell by executing `nix-shell`. Nix shell is a Bash shell that has all the dependencies specified in `shell.nix` visible (i.e. in `$PATH`).
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
+
+### Reproducing Results from Section 5
+
+
+1. Table 2 (The 10-packages table from Section 5):
+
+   * the package list (either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
+   * `scripts/proc_package_parallel.sh ../top-10-ver.txt`
+   * `scripts/pkgs-report.sh`
+
+   Output is in `report.csv` which is still not quite close to Table 2, as it needs:
+
+   * Percentages (instead of absolute numbers) for stable/grounded/varargs columns
+   * Remove nospec and (maybe?) fail column
+   * Add calculated instance per method column.
+
+2. Table 1 of Sec 5 (data about 1K packages).  
+
+   This should be similar to previous: `proc_package_parallel.sh` + some stats counting  w/o Excel.
+
+3. Fig. 10 (st/gr heat map from Sec 5)
+
+   * `scripts/plot.sh` ??? (TODO)
+
 
 ---
 
