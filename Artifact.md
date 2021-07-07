@@ -31,7 +31,7 @@ This artifact aims for two things:
 
 * give an idea on how to get stability stats for some Julia code (be it a function, module or package) in the interactive mode.
 
-There are four parts for this document:
+There are four parts of this document:
 
 1. Metadata about our artifact and experiment as suggested by AEC Guidelines.
 
