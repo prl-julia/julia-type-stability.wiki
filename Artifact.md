@@ -23,13 +23,30 @@ _Below is a draft for artifact's README_
 
 ---
 
+## Kick The Tire
+
+1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root. The `ls` (accordingly, `dir` on Windows) should show you:
+
+   ```
+   Stability    pkgs    README.md    shell.nix    top-1000-pkgs.txt
+   ```
+
+2. From here, run Docker as follows:
+
+   ```
+   docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"
+   ```
+
+3. Create a separate temporary dir to run our type stability analysis on one simple package: TODO
+
+
 ## Scope
 
 This artifact aims for two things:
 
 * give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21
 
-* give an idea on how to get stability stats for some Julia code (be it a function, module or package) in the interactive mode.
+* show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode.
 
 There are four parts of this document:
 
