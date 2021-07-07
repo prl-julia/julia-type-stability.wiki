@@ -84,7 +84,11 @@ AEC guidelines suggest mentioning expected warnings in the README, so here are t
     you run 'parallel --citation' once to silence the citation notice?
     ```
 
-## Seting Up Environment
+3. The main body of the experiment for Tables 1 and 2 uses Julia Package manager to get and run tests of various Julia packages. The package manager as well as test suites are rather verbose so expect a lot of text on the screen. Some tests will fail, but this is expected: the idea is that no matter of test outcome some Julia code will be compiled during test's run and this code we can analyze analyze anyway. 
+
+Some test suites among 1000 packages considered will fail fatally for various reasons (usually, dependencies-related). As noted in the paper, Section 5.1 (Methodology) we had over seven hundred test suites produced results that we could analyze.
+
+## Setting Up Environment
 
 **tldr;** you need to have Docker. Jump to [Steps To Setup](#steps-to-setup) below and don't skip optional steps, if you don't want to get into details of the setup.
 
