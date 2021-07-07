@@ -2,7 +2,7 @@
 
 * [x] ~~Test with `Julia 1.5.4` and `nix-shell --pure`~~
 
-* [x] ~~Implement depot removal (guarded by parameter)~~
+* [x] ~~Implement depot removal~~ (guarded by parameter?)
 
 * [ ] Readme (see also [Documentation](#documentation) section below)
 
