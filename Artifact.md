@@ -27,7 +27,7 @@ _Below is a draft for artifact's README_
 
 ## Kick The Tire
 
-1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root. The `ls` (accordingly, `dir` on Windows) should show you:
+1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root directory. The `ls` (accordingly, `dir` on Windows) should show you:
 
    ```
    Stability    pkgs    README.md    shell.nix    top-1000-pkgs.txt
@@ -39,7 +39,14 @@ _Below is a draft for artifact's README_
    docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"
    ```
 
-3. Create a separate temporary dir to run our type stability analysis on one simple package: TODO
+   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](steps-to-setup) section also apply.
+
+3. Create a separate temporary dir,e.g. `kick` to run our type stability analysis on one simple package `Multisets`:
+
+   ```
+   mkdir kick && cd kick
+   ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
+   ```
 
 
 ## Scope
