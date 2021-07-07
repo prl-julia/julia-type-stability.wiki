@@ -23,6 +23,8 @@ _Below is a draft for artifact's README_
 
 ---
 
+# Documentation
+
 ## Kick The Tire
 
 1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root. The `ls` (accordingly, `dir` on Windows) should show you:
