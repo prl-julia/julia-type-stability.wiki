@@ -31,6 +31,8 @@ First, our hardware specs. We run experiments in a virtualized environment on se
 - 64 Gb RAM -- shouldn't be critical to the experiment, but the more CPUs you have the more memory you need (our 32 CPUs consumed 15 Gb at some point)
 - 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take more a lot; on our hardawre it took about 400 Gb at some point.
 
+Using that hardware we get:
+
 - Reproducing Table 1 (1K packages): 7 hrs
 - Reproducing Table 2 (10 packages): 20 mins
 - Reproducing Fig. 10 (heat maps): TODO (< 5 minutes?)
