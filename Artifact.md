@@ -2,7 +2,7 @@
 
 * [x] ~~Test with `Julia 1.5.4` and `nix-shell --pure`~~
 
-* [ ] Implement depot removal (guarded by parameter) 
+* [x] ``Implement depot removal (guarded by parameter) ``
 
 * [ ] Readme (see also [Documentation](#documentation) section below)
 
@@ -10,7 +10,7 @@
 
 * [ ] Timings 
 
-* [ ] Compute stats with code not with Excel
+* [x] ~~Compute stats with code not with Excel~~
 
 
 Time permits:
@@ -27,12 +27,15 @@ AEC guidelines suggest adding approximate timings for all operations.
 
 First, our hardware specs. We run experiments in a virtualized environment on server hardware:
 
-- 32 Intel (Skylake) CPUs (speed up our experiments quite a bit: we use GNU parallel)
-- 64 Gb RAM (shouldn't be critical to the experiment)
+- 32 Intel (Skylake) CPUs -- speed up our experiments quite a bit (GNU parallel)
+- 64 Gb RAM -- shouldn't be critical to the experiment, but the more CPUs you have the more memory you need (our 32 CPUs consumed 15 Gb at some point)
+- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take more a lot; on our hardawre it took about 400 Gb at some point.
 
-- Reproducing Table 1 (1K packages): TODO
-- Reproducing Table 2 (10 packages): TODO
+- Reproducing Table 1 (1K packages): 7 hrs
+- Reproducing Table 2 (10 packages): 20 mins
 - Reproducing Fig. 10 (heat maps): TODO (< 5 minutes?)
+
+These numbers, again, are heavily dependent on the number of CPUs available on the system.
 
 ### Mapping Between Paper and Shell Commands
 
