@@ -59,7 +59,7 @@ We show here the simplest way to (dry) run the artifact, which is via Docker. Th
 
 This artifact aims for two things:
 
-* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21
+* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21; in particular: Tables 1 and 2, Figure 10;
 
 * show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode.
 
