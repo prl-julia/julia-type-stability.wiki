@@ -4,7 +4,7 @@
 
 * [x] ~~Implement depot removal~~ (guarded by parameter?)
 
-* [ ] Readme (see also [Documentation](#documentation) section below)
+* [ ] "The Overview" (see [Overview of Artifact](#overview-of-artifact) below)
 
 * [ ] Comments 
 
