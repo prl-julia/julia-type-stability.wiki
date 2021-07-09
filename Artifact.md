@@ -128,6 +128,8 @@ We first expand a little more on the setup and then provide the sequence of step
 
 #### Dependencies
 
+* Bash shell
+
 * Julia v1.5.4
 
 * GNU parallel
