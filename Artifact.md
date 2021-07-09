@@ -4,7 +4,7 @@
 
 * [x] ~~Implement depot removal~~ (guarded by parameter?)
 
-* [ ] "The Overview" (see [Overview of Artifact](#overview-of-artifact) below)
+* [ ] Readme (see also [Documentation](#documentation) section below)
 
 * [ ] Comments 
 
@@ -27,7 +27,7 @@ _Below is a draft for artifact's overview that we submit_
 
 ## Getting Started
 
-We show here the simplest way to (dry) run the artifact, which is via [Docker](https://docs.docker.com/get-docker/). The alternatives are explained in the [comments to setting up the environment](#comments-on-setting-up-environment).
+We show here the simplest way to run the artifact, which is via Docker. The alternatives are explained in the [Step By Step Instructions](step-by-step-instructions).
 
 1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root directory. The `ls` (accordingly, `dir` on Windows) should show you:
 
@@ -41,7 +41,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"
    ```
 
-   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-set-up) section also apply.
+   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](steps-to-setup) section also apply.
 
 3. Enter the `start` directory to run our type stability analysis on one simple Julia package `Multisets`:
 
@@ -59,7 +59,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 
 This artifact aims for two things:
 
-* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21; in particular: Tables 1 and 2, Figure 10;
+* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21
 
 * show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode.
 
@@ -75,7 +75,7 @@ There are four parts to the rest of this document:
 
 ### Metadata
 
-#### Hardware and Timings
+#### Timings
 
 AEC guidelines suggest adding approximate timings for all operations. 
 
@@ -128,8 +128,6 @@ We first expand a little more on the setup and then provide the sequence of step
 
 #### Dependencies
 
-* Bash shell
-
 * Julia v1.5.4
 
 * GNU parallel
@@ -142,13 +140,11 @@ To make sure the version of dependencies are the same as we used, and also to au
 
 The `shell.nix` file in the root of the artifact describes the dependencies we have. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
 
-There is another kind of dependencies, though -- the analyzed Julia packages, which are not covered by Nix or any other (known to us) general package manager. To get those we use the Julia package manager `Pkg` (part of the Julia dependency). To make the figures from the paper as close as possible during the experiment, we supply the metadata about versions of the packages we analyzed. These metadata are stored in `pkgs` and `start` directories of the artifact. They have a set of subdirectories named after particular packages we analyzed, and every package subdirectory contains two files related to `Pkg`: `Project.toml` and `Manifest.toml`. Supplying these ensures that reproduction use the same versions of packages as we did, but it does not guarantee 100% reproducibility of numbers because test suites of some analyzed packages contain non-determinism (naturally).
+There is another kind of dependencies, though -- the analyzed Julia packages, which are not covered by Nix or any other (known to us) general package manager. To get those we use the Julia package manager `Pkg` (part of the Julia dependency). To make the figures from the paper as close as possible during the experiment, we supply the metadata about versions of the packages we analyzed. These metadata are stored in `pkgs` and `start` subdirectories of the artifact. They have a set of subdirectories named after particular packages we analyzed, and every subdirectory contains two files related to `Pkg`: `Project.toml` and `Manifest.toml`. Supplying these fails ensures that reproduction use the same versions of packages as we did but it does not guarantee 100% reproducibility of numbers because test suites of some analyzed packages contain non-determinism (naturally).
 
 #### Isolation Plus Nix Dependency via Docker
 
 We suggest using Docker to avoid unexpected interactions with the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes in the artifact's real estate). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
-
-Note that insider Docker the commands are run under the root user. This makes life easier in one aspect: Julia package manager stores a lot of metadata and makes some of it inaccessible for cleanup in the end. This is no problem under reoot but if running ouside Docker and without root privileges, this will eat up some disk space, proportional to the number of packages analyzed. For 1000 packages this can add up to hundreds of gigabytes. If you don't have that much disc space, run either in Docker or under root.
 
 #### Steps To Set Up
 
