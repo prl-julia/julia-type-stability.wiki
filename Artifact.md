@@ -43,15 +43,45 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 
    Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-set-up) section also apply.
 
+2. Make sure (e.g. with `ls`) that you are in the artifact root (e.g. `ls` shows the `Stability` directory among others). Pull in dependencies of our code:
+
+   ```
+   JULIA_PROJECT=Stability julia -e 'using Pkg; Pkg.instantiate()'
+   ```
+
 3. Enter the `start` directory to run our type stability analysis on one simple Julia package `Multisets`:
 
    ```
    cd start
    ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
+   ../Stability/scripts/pkgs-report.sh
+   JULIA_PROJECT=../Stability ../Stability/scripts/tables.jl
    ```
 
+   You should see stability data about the Multisets package in the end:
 
-**TODO**: complement step 3 by running `tables.jl`/`plots.jl`, explain the result. Before step 3 (to-be 4) pull in Julia deps for the `.jl`-scripts.
+   ```
+    Table 1
+    3×3 DataFrame
+     Row │ Stats      Stable   Grounded 
+         │ String     Float64  Float64  
+    ─────┼──────────────────────────────
+       1 │ Mean          73.0      55.0
+       2 │ Median        73.0      55.0
+       3 │ Std. Dev.      0.0       0.0
+
+    Table 2
+    1×7 DataFrame
+     Row │ package    Methods  Instances  Inst/Meth  Varargs (%)  Stable (%)  Grounded (%) 
+         │ String     Int64    Int64      Float64    Int64        Int64       Int64        
+    ─────┼─────────────────────────────────────────────────────────────────────────────────
+       1 │ Multisets        7         11        1.6            0          73            55
+
+   ```
+
+   Note that the format is the same as Tables 1 and 2 of the paper, only the numbers are computed over one small package. 
+
+**TODO**: complement step 3 by running `plots.sh`, explain the result.
 
 ## Step By Step Instructions
 
