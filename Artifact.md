@@ -23,9 +23,9 @@ _Below is a draft for artifact's README_
 
 ---
 
-# Documentation
+# Overview of Artifact
 
-## Kick The Tire
+## Getting Started
 
 1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root directory. The `ls` (accordingly, `dir` on Windows) should show you:
 
