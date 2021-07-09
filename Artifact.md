@@ -41,7 +41,7 @@ We show here the simplest way to (dry) run the artifact, which is via Docker. Th
    docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"
    ```
 
-   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-setup) section also apply.
+   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-setup-environment) section also apply.
 
 3. Enter the `start` directory to run our type stability analysis on one simple Julia package `Multisets`:
 
