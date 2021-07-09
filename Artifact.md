@@ -19,7 +19,7 @@ Time permits:
 
 * [ ] check if a local registry of packages could allow for offline execution
 
-_Below is a draft for artifact's README_
+_Below is a draft for artifact's overview that we submit_
 
 ---
 
@@ -27,10 +27,12 @@ _Below is a draft for artifact's README_
 
 ## Getting Started
 
+We show here the simplest way to run the artifact, which is Docker. The alternatives are explained in the preamble of the [Step By Step Instructions](step-by-step-instructions).
+
 1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root directory. The `ls` (accordingly, `dir` on Windows) should show you:
 
    ```
-   Stability    pkgs    README.md    shell.nix    top-1000-pkgs.txt
+   Stability    pkgs    start    README.md    shell.nix    top-1000-pkgs.txt
    ```
 
 2. From here, run Docker as follows:
@@ -41,15 +43,19 @@ _Below is a draft for artifact's README_
 
    Note: running Docker may require root privileges. Other notes from the [Steps To Setup](steps-to-setup) section also apply.
 
-3. Create a separate temporary dir,e.g. `kick` to run our type stability analysis on one simple package `Multisets`:
+3. Enter the `start` directory to run our type stability analysis on one simple Julia package `Multisets`:
 
    ```
-   mkdir kick && cd kick
+   cd start
    ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
    ```
 
 
-## Scope
+**TODO**: complement step 3 by running `tables.jl`/`plots.jl`, explain the result. Before step 3 (to-be 4) pull in Julia deps for the `.jl`-scripts.
+
+## Step By Step Instructions
+
+### Scope
 
 This artifact aims for two things:
 
@@ -57,29 +63,29 @@ This artifact aims for two things:
 
 * show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode.
 
-There are four parts of this document:
+There are four parts to the rest of this document:
 
 1. Metadata about our artifact and experiment as suggested by AEC Guidelines.
 
-2. Directions on how to setup the environment to run our artifact.
+2. Discussion of environment setup.
 
 3. Reproducing results from Section 5 of the paper.
 
 4. Some examples of interactive usage.
 
-## Metadata
+### Metadata
 
-### Timings
+#### Timings
 
 AEC guidelines suggest adding approximate timings for all operations. 
 
 First, our hardware specs. We run experiments in a virtualized environment on server hardware:
 
-- 32 Intel (Skylake) CPUs -- speed up our experiments quite a bit (neaerly linear thanks to GNU parallel)
+- 32 Intel (Skylake) CPUs -- speed up our experiments quite a bit (nearly linear thanks to GNU parallel)
 
 - 64 Gb RAM -- shouldn't be critical to the experiment, but the more CPUs you have the more memory you need (our 32 CPUs consumed 15 Gb at some point)
 
-- 1.5 Tb disk space -- not all of it is needed but again depending on amount of parallelism (#CPUs on your system) can take significant amounts; on our hardware it took about 400 Gb at some point. For a typical desktop setup, e.g., 8 CPUs, we would expect about 100 Gbs could be consumed.
+- 1.5 Tb disk space -- same as RAM, shouldn't be critical but be sure to provision several Gb per processor.
 
 Using that hardware we get:
 
@@ -87,9 +93,9 @@ Using that hardware we get:
 - Reproducing Table 2 (10 packages): 20 mins
 - Reproducing Fig. 10 (heat maps): TODO (< 5 minutes?)
 
-These numbers, again, are heavily dependent on the number of CPUs available on the system. 
+These numbers, again, are heavily dependent on the number of CPUs available on the system.
 
-### Expected Warnings
+#### Expected Warnings
 
 AEC guidelines suggest mentioning expected warnings in the README.
 
@@ -112,17 +118,15 @@ AEC guidelines suggest mentioning expected warnings in the README.
 
 3. The main body of the experiment for Tables 1 and 2 uses Julia Package manager to get and run tests of various Julia packages. The package manager as well as test suites are rather verbose so expect a lot of text on the screen. Some tests will fail, but this is expected: the idea is that no matter what the outcome of test is, some Julia code will be compiled during the test, and this code we can analyze anyway. 
 
-Some test suites among 1000 packages considered will fail fatally for various reasons (usually, dependencies-related). As noted in the paper, Section 5.1 (Methodology) we had over seven hundred test suites produced results that we could analyze.
+   Some test suites among 1000 packages considered will fail fatally for various reasons (usually, dependencies-related). As noted in the paper, Section 5.1 (Methodology) we had over seven hundred test suites produced results that we could analyze.
 
-## Setting Up Environment
-
-**tldr;** you need to have Docker. Jump to [Steps To Setup](#steps-to-setup) below and don't skip optional steps, if you don't want to get into details of the setup.
+### Comments on Setting Up Environment
 
 Our artifact has modest dependencies and in theory can be tested by manually installing them, but, of course, we provide two other essential pieces of infrastructure: a) automatic dependency management (via the Nix package manager), b) isolation from the host system (via Docker). Still, both of these pieces are optional.
 
 We first expand a little more on the setup and then provide the sequence of steps that get you there.
 
-### Dependencies
+#### Dependencies
 
 * Julia v1.5.4
 
@@ -130,15 +134,19 @@ We first expand a little more on the setup and then provide the sequence of step
 
 * `timeout` from GNU coreutils
 
-### Dependency Management via Nix
+#### Dependency Management via Nix and Reproducibility
 
-To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the Nix package manager. Hence the `shell.nix` file in the root of the artifact. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
+To make sure the version of dependencies are the same as we used, and also to automate the process of getting them, we use the [Nix package manager](https://nixos.org/manual/nix/stable/#chap-introduction) -- a general package manager [available](https://nixos.org/guides/install-nix.html) on Linux, MacOS and Windows (via WSL). 
 
-### Isolation Plus Nix Dependency via Docker
+The `shell.nix` file in the root of the artifact describes the dependencies we have. If the user has Nix installed and don't need isolation (e.g. believes that we don't `rm -rf` their home directory), they can use it directly without Docker and can skip the next section.
+
+There is another kind of dependencies, though -- the analyzed Julia packages, which are not covered by Nix or any other (known to us) general package manager. To get those we use the Julia package manager `Pkg` (part of the Julia dependency). To make the figures from the paper as close as possible during the experiment, we supply the metadata about versions of the packages we analyzed. These metadata are stored in `pkgs` and `start` subdirectories of the artifact. They have a set of subdirectories named after particular packages we analyzed, and every subdirectory contains two files related to `Pkg`: `Project.toml` and `Manifest.toml`. Supplying these fails ensures that reproduction use the same versions of packages as we did but it does not guarantee 100% reproducibility of numbers because test suites of some analyzed packages contain non-determinism (naturally).
+
+#### Isolation Plus Nix Dependency via Docker
 
 We suggest using Docker to avoid unexpected interactions with the host system. This also gets you Nix. In theory, you could use a Docker image without Nix and get all dependencies there manually, or we could supply a custom Docker image with them (this would cost several hundreds megabytes in the artifact's real estate). But we don't discuss these configurations because Docker+Nix seems like a strictly better option.
 
-### Steps To Setup
+#### Steps To Set Up
 
 We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
 
@@ -159,11 +167,11 @@ We mark the first two steps as optional but the simplest and most likely to succ
 
 3. [Sanity Checking] Make sure you have Julia and GNU parallel up: `julia --version && parallel --version`.
 
-## Reproducing Results from Section 5
+### Reproducing Results from Section 5
 
 1. Table 2 (The 10-packages table from Section 5):
 
-   * the package list (either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
+   * the package list (TODO either a separate file or the 1K list + enhance `proc_package_parallel.sh` with additional param: how many packages to take)
    * `scripts/proc_package_parallel.sh ../top-10.txt`
    * `scripts/pkgs-report.sh`
 
