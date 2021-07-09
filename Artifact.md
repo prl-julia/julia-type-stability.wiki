@@ -75,7 +75,7 @@ There are four parts to the rest of this document:
 
 ### Metadata
 
-#### Timings
+#### Hardware and Timings
 
 AEC guidelines suggest adding approximate timings for all operations. 
 
