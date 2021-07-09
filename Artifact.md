@@ -27,7 +27,7 @@ _Below is a draft for artifact's overview that we submit_
 
 ## Getting Started
 
-We show here the simplest way to run the artifact, which is Docker. The alternatives are explained in the preamble of the [Step By Step Instructions](step-by-step-instructions).
+We show here the simplest way to run the artifact, which is via Docker. The alternatives are explained in the preamble of the [Step By Step Instructions](step-by-step-instructions).
 
 1. Extract the artifact tarball somewhere on the disk, and open a shell session in the root directory. The `ls` (accordingly, `dir` on Windows) should show you:
 
