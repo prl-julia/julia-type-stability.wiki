@@ -85,15 +85,21 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 
 **TODO**: complement step 3 by running `plots.sh`, explain the result.
 
-## Step By Step Instructions
 
-### Scope
+## List of Claims From Paper Supported by Artifact
 
 This artifact aims for two things:
 
-* give exact directions on how to reproduce data from Section 5 (Empirical Study) of the Type Stability paper submitted to OOPSLA '21; in particular: Tables 1 and 2, Figure 10;
+* give exact directions on how to reproduce experiments reported in Section 5 (Empirical Study) of the Type Stability in Julia paper submitted to OOPSLA '21; in particular: 
 
-* show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode.
+  * Table 1,
+  * Table 2,
+  * Figure 10;
+
+* show how to get stability metrics for Julia code (be it a function, module or package) using our framework in the interactive mode -- this supports the claim from Section 5.4 that the framework "can be employed by package developers to study where in their code instability concentrates, as well as check for regressions".
+
+
+## Step By Step Instructions
 
 There are four parts to the rest of this document:
 
