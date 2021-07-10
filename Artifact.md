@@ -4,16 +4,16 @@
 
 * [x] ~~Implement depot removal~~ (guarded by parameter?)
 
+* [x] ~~Compute stats with code not with Excel~~
+
 * [ ] "The Overview" (see [Overview of Artifact](#overview-of-artifact) below)
 
-* [ ] Comments 
-
-* [ ] Timings 
-
-* [x] ~~Compute stats with code not with Excel~~
+* [ ] Timings
 
 
 Time permits:
+
+* [ ] Comments in the code
 
 * [ ] Refactor methods > 15 locs
 
