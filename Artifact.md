@@ -58,7 +58,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
    ../Stability/scripts/pkgs-report.sh
    JULIA_PROJECT=../Stability ../Stability/scripts/tables.jl
-   JULIA_PROJECT=../Stability ../Stability/scripts/plot.jl 'plot_pkg("Multisets")'
+   JULIA_PROJECT=../Stability julia -L ../Stability/scripts/plot.jl -e 'plot_pkg("Multisets")'
    ```
 
    After the call to `tables.jl`, you should see stability data about the Multisets package:
