@@ -38,7 +38,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 2. From here, run Docker as follows:
 
    ```
-   docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact"
+   docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact; nix-shell --pure"
    ```
 
    Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-set-up) section also apply.
