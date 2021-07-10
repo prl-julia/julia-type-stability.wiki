@@ -43,7 +43,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    docker run --rm -it -v "$PWD":/artifact nixos/nix sh -c "cd artifact; nix-shell --pure"
    ```
 
-   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-set-up) section also apply.
+   Note: running Docker may require root privileges. Other notes from the [Steps To Setup](#steps-to-setup) section also apply.
 
 2. Make sure (e.g. with `ls`) that you are in the artifact root (e.g. `ls` shows the `Stability` directory among others). Pull in dependencies of our code:
 
@@ -188,7 +188,7 @@ We suggest using Docker to avoid unexpected interactions with the host system. T
 
 Note that insider Docker the commands are run under the root user. This makes life easier in one aspect: Julia package manager stores a lot of metadata and makes some of it inaccessible for cleanup in the end. This is no problem under reoot but if running ouside Docker and without root privileges, this will eat up some disk space, proportional to the number of packages analyzed. For 1000 packages this can add up to hundreds of gigabytes. If you don't have that much disc space, run either in Docker or under root.
 
-#### Steps To Set Up
+#### Steps To Setup
 
 We mark the first two steps as optional but the simplest and most likely to succeed path is to apply both of them.
 
