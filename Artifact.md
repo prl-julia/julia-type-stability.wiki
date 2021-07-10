@@ -85,7 +85,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    Note that the format is the same as Tables 1 and 2 of the paper, only the numbers are computed over one small package. 
 
    After the call to `plot.jl`, there should be a group of figures created under `Multisets/figs`. 
-   The ones that correspond to Figure 10 are
+   The ones that correspond to Figure 10 of the paper are
 
    ```
    Multisets/figs/Multisets-size-vs-stable.pdf
