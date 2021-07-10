@@ -10,6 +10,8 @@
 
 * [ ] Timings
 
+* [ ] Update numbers in the paper
+
 
 Time permits:
 
