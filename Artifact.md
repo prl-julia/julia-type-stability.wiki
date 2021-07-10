@@ -58,9 +58,10 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
    ../Stability/scripts/pkgs-report.sh
    JULIA_PROJECT=../Stability ../Stability/scripts/tables.jl
+   JULIA_PROJECT=../Stability ../Stability/scripts/plot.jl 'plot_pkg("Multisets")'
    ```
 
-   You should see stability data about the Multisets package in the end:
+   After the call to `tables.jl`, you should see stability data about the Multisets package:
 
    ```
     Table 1
@@ -83,7 +84,16 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 
    Note that the format is the same as Tables 1 and 2 of the paper, only the numbers are computed over one small package. 
 
-**TODO**: complement step 3 by running `plots.sh`, explain the result.
+   After the call to `plot.jl`, the should be a group of figures created under `Multisets/figs`. 
+   The ones that correspond to Figure 10 are
+
+   ```
+   Multisets/figs/Multisets-size-vs-stable.pdf
+   Multisets/figs/Multisets-size-vs-grounded.pdf
+   ```
+
+   You should be able to browse the figures using your host system's PDF viewer (all files
+   created inside Docker container under `/artifact` directory will be visible in your host file system). 
 
 
 ## List of Claims From Paper Supported by Artifact
