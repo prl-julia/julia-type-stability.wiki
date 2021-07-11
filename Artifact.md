@@ -51,49 +51,69 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
    JULIA_PROJECT=Stability julia -e 'using Pkg; Pkg.instantiate()'
    ```
 
-3. Enter the `start` directory to run our type stability analysis on one simple Julia package `Multisets`:
+3. To run our type stability analysis on one simple Julia package `Multisets`, do the following:
+   
+   a. Enter `start` directory and install the package:
+      
+      ```
+      cd start
+      ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
+      ```
 
-   ```
-   cd start
-   ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
-   ../Stability/scripts/pkgs-report.sh
-   JULIA_PROJECT=../Stability ../Stability/scripts/tables.jl
-   JULIA_PROJECT=../Stability julia -L ../Stability/scripts/plot.jl -e 'plot_pkg("Multisets")'
-   ```
+   b. Collect the data:
+      
+      ```
+      ../Stability/scripts/pkgs-report.sh
+      ```
+      
+      There should be a new file `start/report.csv`. 
 
-   After the call to `tables.jl`, you should see stability data about the Multisets package:
+   c. Generate tables:
 
-   ```
-    Table 1
-    3×3 DataFrame
-     Row │ Stats      Stable   Grounded 
-         │ String     Float64  Float64  
-    ─────┼──────────────────────────────
-       1 │ Mean          73.0      55.0
-       2 │ Median        73.0      55.0
-       3 │ Std. Dev.      0.0       0.0
+      ```
+      JULIA_PROJECT=../Stability ../Stability/scripts/tables.jl
+      ```
+      
+      You should see stability data about the Multisets package as an output:
+      
+      ```
+       Table 1
+       3×3 DataFrame
+        Row │ Stats      Stable   Grounded 
+            │ String     Float64  Float64  
+       ─────┼──────────────────────────────
+          1 │ Mean          73.0      55.0
+          2 │ Median        73.0      55.0
+          3 │ Std. Dev.      0.0       0.0
+   
+       Table 2
+       1×7 DataFrame
+        Row │ package    Methods  Instances  Inst/Meth  Varargs (%)  Stable (%)  Grounded (%) 
+            │ String     Int64    Int64      Float64    Int64        Int64       Int64        
+       ─────┼─────────────────────────────────────────────────────────────────────────────────
+          1 │ Multisets        7         11        1.6            0          73            55
+   
+      ```
+   
+      Note that the format is the same as Tables 1 and 2 of the paper, only the numbers are computed over one small package. 
 
-    Table 2
-    1×7 DataFrame
-     Row │ package    Methods  Instances  Inst/Meth  Varargs (%)  Stable (%)  Grounded (%) 
-         │ String     Int64    Int64      Float64    Int64        Int64       Int64        
-    ─────┼─────────────────────────────────────────────────────────────────────────────────
-       1 │ Multisets        7         11        1.6            0          73            55
+   d. Generate plots:
+      
+      ```
+      JULIA_PROJECT=../Stability julia -L ../Stability/scripts/plot.jl -e 'plot_pkg("Multisets")'
+      ```
 
-   ```
-
-   Note that the format is the same as Tables 1 and 2 of the paper, only the numbers are computed over one small package. 
-
-   After the call to `plot.jl`, there should be a group of figures created under `Multisets/figs`. 
-   The ones that correspond to Figure 10 of the paper are
-
-   ```
-   Multisets/figs/Multisets-size-vs-stable.pdf
-   Multisets/figs/Multisets-size-vs-grounded.pdf
-   ```
-
-   You should be able to browse the figures using your host system's PDF viewer (all files
-   created inside Docker container under `/artifact` directory will be visible in your host file system). 
+      There should be a group of figures created under `Multisets/figs`. 
+      The ones that correspond to Figure 10 of the paper are
+      
+      ```
+      Multisets/figs/Multisets-size-vs-stable.pdf
+      Multisets/figs/Multisets-size-vs-grounded.pdf
+      ```
+  
+      You should be able to browse the figures using your host system's PDF viewer (all files
+      created inside Docker container under `/artifact` directory will be visible in your host file system).  
+      The figures should be similar to ones in `start/Multisets/figs-reference`.
 
 
 ## List of Claims From Paper Supported by Artifact
