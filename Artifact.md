@@ -115,6 +115,8 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
       created inside Docker container under `/artifact` directory will be visible in your host file system).  
       The figures should be similar to ones in `start/Multisets/figs-reference`.
 
+5. To shut down the docker terminal, run `exit`.
+
 
 ## List of Claims From Paper Supported by Artifact
 
