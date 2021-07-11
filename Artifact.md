@@ -113,7 +113,7 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
   
       You should be able to browse the figures using your host system's PDF viewer (all files
       created inside Docker container under `/artifact` directory will be visible in your host file system).  
-      The figures should be similar to ones in `start/Multisets/figs-reference`.
+      The figures should be similar to ones in `start/Multisets/figs-ref`.
 
 5. To shut down the docker terminal, run `exit`.
 
