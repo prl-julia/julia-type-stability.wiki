@@ -53,14 +53,17 @@ We show here the simplest way to (dry) run the artifact, which is via [Docker](h
 
 3. To run our type stability analysis on one simple Julia package `Multisets`, do the following:
    
-   a. Enter `start` directory and install the package:
+   a. Enter `start` directory and process the package:
       
       ```
       cd start
       ../Stability/scripts/proc_package.sh "Multisets 0.4.12"
       ```
+      
+      There should be a number of new files with raw data in `start/Multisets`,
+      e.g. `stability-stats-per-instance.csv`.
 
-   b. Collect the data:
+   b. Convert the raw data into a CSV file:
       
       ```
       ../Stability/scripts/pkgs-report.sh
