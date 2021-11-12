@@ -31,11 +31,11 @@ Artifact's Overview document describe how to plot 2d-histograms for one package.
 4. Quit the sandbox, `sudo chown -R myuser .` is necessary.
 
 5. There are several ways to convert SVG to PDF. Don't use ImageMagick's `convert` -- it will rasterize. We suggest `inkscape`, e.g.:
-  ```bash
-  #!/bin/bash
-  find . -name "*.svg" -print0 | while read -d $'\0' f
-  do
-      inkscape "$f" --export-pdf="${f%.svg}.pdf"
-  done
-  ```
-  Then you can collect all PDFs in one dir as they have package names on them: `mkdir ../figs && find . -name "*.pdf" | xargs -I {} mv {} ../figs/ `.
+   ```bash
+   #!/bin/bash
+   find . -name "*.svg" -print0 | while read -d $'\0' f
+   do
+       inkscape "$f" --export-pdf="${f%.svg}.pdf"
+   done
+   ```
+   Then you can collect all PDFs in one dir as they have package names on them: `mkdir ../figs && find . -name "*.pdf" | xargs -I {} mv {} ../figs/ `.
