@@ -28,7 +28,7 @@ Artifact's Overview document describe how to plot 2d-histograms for one package.
    ```
    This should produce SVGs under `<package>/figs` for every package in the list. This of course assumes `package` contains raw data distributed with the artifact.
 
-4. Quit the sandbox, `sudo chown -R myuser .` is necessary.
+4. Quit the sandbox, `sudo chown -R myuser .` if necessary.
 
 5. There are several ways to convert SVG to PDF. Don't use ImageMagick's `convert` -- it will rasterize. We suggest `inkscape`, e.g.:
    ```bash
