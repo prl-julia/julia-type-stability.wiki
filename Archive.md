@@ -1,4 +1,6 @@
-# First results (2021 01 09)
+## Type Stability of Top Packages (numbers)
+
+### First results (2021 01 09)
 
 |package              |instances|stable|generic|undef|fail|
 |---------------------|---------|------|-------|-----|----|
