@@ -24,6 +24,8 @@ Some of more useful ones.
 
 * Union-All: `typeof(yourtype) == UnionAll`.
 
+* Varargs and variable-size tuples: `isvarargtype`, `isvatuple` (`Base`).
+
 #### Subtype Hierarchy
 
 * `supertype(s)`
