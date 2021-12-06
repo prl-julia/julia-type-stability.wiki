@@ -18,6 +18,10 @@ Some of more useful ones.
 
 * Mutability -- only on instances: `ismutable`.
 
+* `isdispatchtuple`: tuples are weird in some respects making the other tools fail to apply, hence this special-cased utility.
+
+  > Determine whether type `T` is a tuple "leaf type", meaning it could appear as a type signature in dispatch and has no subtypes (or supertypes) which could appear in a call.
+
 * Union-All: `typeof(yourtype) == UnionAll`.
 
 #### Subtype Hierarchy
@@ -25,3 +29,7 @@ Some of more useful ones.
 * `supertype(s)`
 
 * `subtypes` (for some reason, in the `InteractiveUtils`, not `Base)
+
+#### Manipulation
+
+* `Base.unwrap_unionall` — a rather low-level tool, not documented. Removes the `where` part from a union-all leaving a type be with free type variables. This sounds strange but this form allows some sorts of syntactic type analysis proceed.
