@@ -1,4 +1,4 @@
-Often times you need to analyze a Julia type (like `Int64` or `Vector{T} where T`). There's a bunch of properties you may be interested in, for which Julia supplies a number of query functions. Julia docs have a useful section on some of those functions, whereas some other are completely undocumented:
+Often times you need to analyze a Julia type (like `Int64` or `Vector{T} where T`). There's a bunch of properties you may be interested in, for which Julia supplies a number of query functions. Julia docs have a useful section on some of those functions (whereas some other are completely undocumented):
 
 * https://docs.julialang.org/en/v1.6/base/base/#Properties-of-Types
 
@@ -30,7 +30,7 @@ Some of more useful ones.
 
 * `supertype(s)`
 
-* `subtypes` (for some reason, in the `InteractiveUtils`, not `Base)
+* `subtypes` (for some reason, in the `InteractiveUtils`, not `Base`)
 
 #### Manipulation
 
