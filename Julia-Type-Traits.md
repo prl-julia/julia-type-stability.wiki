@@ -26,6 +26,23 @@ Some of more useful ones.
 
 * Varargs and variable-size tuples: `isvarargtype`, `isvatuple` (`Base`).
 
+**When build-in functions won't cut it**, resort to `dump`, e.g. to extract bounds of type variables in an existential:
+
+```
+julia> struct MyIntVec{T<:Integer}; data :: Vector{T}; end
+
+julia> dump(MyIntVec)
+UnionAll
+  var: TypeVar
+    name: Symbol T
+    lb: Union{}
+    ub: Integer <: Real
+  body: MyIntVec{T<:Integer} <: Any
+    data::Vector{T}
+```
+
+**Type instantiation**: curiously if a variable stores a UnionAll, you can apply a type to it via the usual `{}`-notation.
+
 #### Subtype Hierarchy
 
 * `supertype(s)`
@@ -35,3 +52,4 @@ Some of more useful ones.
 #### Manipulation
 
 * `Base.unwrap_unionall` — a rather low-level tool, not documented. Removes the `where` part from a union-all leaving a type be with free type variables. This sounds strange but this form allows some sorts of syntactic type analysis proceed.
+
