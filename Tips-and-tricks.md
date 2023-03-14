@@ -1,3 +1,41 @@
+## Dependency Tree
+
+It may be interesting to assess dependency tree of a package (e.g. the Stability package itself). There're several packages to do thast in Julia:
+
+- [PkgDependency](https://github.com/peng1999/PkgDependency.jl) — didn't work for me:
+    ```
+    repo/Stability on  beter-versioning [!] is 📦 v0.1.0 via ஃ v1.8.5 took 2m5s 
+    ❯ julia --project
+    ...
+    
+    julia> using PkgDependency
+    
+    julia> PkgDependency.tree("Stability")
+    ERROR: ArgumentError: "Stability" not found in dependencies. Please install this package and retry.
+    Stacktrace:
+     [1] tree(name::String; kwargs::Base.Pairs{Symbol, Union{}, Tuple{}, NamedTuple{(), Tuple{}}})
+       @ PkgDependency ~/.julia/packages/PkgDependency/7m1pB/src/PkgDependency.jl:74
+     [2] tree(name::String)
+       @ PkgDependency ~/.julia/packages/PkgDependency/7m1pB/src/PkgDependency.jl:70
+     [3] top-level scope
+       @ REPL[2]:1
+    ```
+- [PkgGraph](https://github.com/tfiers/PkgGraph.jl) — worked for me.
+
+E.g. I add `PkgGraph` to the global environment, and then start Julia with the Stability project loaded:
+
+```shell
+repo/Stability on  beter-versioning [!] is 📦 v0.1.0 via ஃ v1.8.5 
+❯ julia --project
+...
+
+julia> using PkgGraph
+
+julia> depgraph_image(:Stability, dir=".", fmt=:svg)
+Created Stability-deps.svg
+Adding darkmode to [./Stability-deps.svg] … done
+```
+
 ## Package list
 
 We use [JuliaPkgsList.jl](https://github.com/julbinb/JuliaPkgsList.jl) to get the list of most popular Julia packages to process. Check out the repo, `cd` into it and try:
