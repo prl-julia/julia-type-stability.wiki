@@ -1,6 +1,6 @@
 ## Dependency Tree
 
-It may be interesting to assess dependency tree of a package (e.g. the Stability package itself). There're several packages to do thast in Julia:
+The mere number of dependencies in the current project can be checked with `Pkg.dependencies()`. But it may be interesting to assess dependency **tree** (e.g. of the Stability package itself). There're several packages to do that in Julia:
 
 - [PkgDependency](https://github.com/peng1999/PkgDependency.jl) — didn't work for me:
     ```
