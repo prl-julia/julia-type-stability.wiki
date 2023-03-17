@@ -1,3 +1,11 @@
+## Reconstructing Julia Objects (types, methods, etc.)
+
+**Methods**. Assume you have the method name (`mf.name`) and module (`mf.module`). You can get the method:
+
+```
+julia> fmeth = Core.eval(eval(Meta.parse("$(mf.module)")), Symbol("$(mf.name)"))
+```
+
 ## Dependency Tree
 
 The mere number of dependencies in the current project can be checked with `Pkg.dependencies()`. But it may be interesting to assess dependency **tree** (e.g. of the Stability package itself). There're several packages to do that in Julia:
