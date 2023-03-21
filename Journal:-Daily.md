@@ -1,3 +1,21 @@
+# Spring 2023
+
+## 2023-03-21
+
+- We just merged `collect-types` branch that adds another table: types seen during tests (`stability-stats-intypes.csv`) [`464b43`](https://github.com/prl-julia/julia-type-stability/commit/464b43f7190008e4c8221a81bb62a4122da29021).
+
+  We were wondering if you need to record modules that host those types, but it seems like the types are always fully qualified, unless they come from the `Core` module (in which case no need for extra qualification anyway).
+
+- I improved batch processing of packages: output logs are stored in a file if the pipeline is run in batch mode ([befaec9](https://github.com/prl-julia/julia-type-stability/commit/befaec9cbed72235da085c3dfdbee3c23bfc019c))
+
+### Meeting
+
+- We eyeballed the union of types collected from top-10 packages. There's relatively few groups:
+  - simple ground types;
+  - simple parametric types instantiated with ground types;
+  - big parametric types;
+  - anonymous type variables (`var"#5#6"` stuff, e.g.: `Chain{Tuple{var"#183#217", var"#184#218", var"#185#219"}}`) and generally unbounded variables in instantiations;
+  - bounded abstract instantiations (e.g. `AbstractArray{<:Number}`);
 
 # June 2021
 
