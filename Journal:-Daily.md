@@ -1,5 +1,13 @@
 # Spring 2023
 
+## 2023-03-22
+
+Spent whole day on fixing CI. On the way:
+
+- learned about annoying change in Julia API for `Method`s (https://github.com/JuliaLang/julia/pull/49071);
+- found a Julia `nightly` regression on Julia's GitHub action (https://github.com/julia-actions/julia-runtest/issues/76);
+- started with [`juliaup`](https://github.com/JuliaLang/juliaup); annoyingly, they don't have `nightly`.
+
 ## 2023-03-21
 
 - We just merged `collect-types` branch that adds another table: types seen during tests (`stability-stats-intypes.csv`) [`464b43`](https://github.com/prl-julia/julia-type-stability/commit/464b43f7190008e4c8221a81bb62a4122da29021).
