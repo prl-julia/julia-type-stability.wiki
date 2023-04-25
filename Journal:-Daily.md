@@ -1,5 +1,33 @@
 # Spring 2023
 
+## 2023-04-25
+
+
+### Git histories project
+
+Over at ulysses4ever/julia-sts, Honza is processing Git histories of packages to find out about changes in stability over time. He found a curious commit to Plots.jl where 3 lines "broke" stability of 21 methods:
+
+```diff
+95d1fa00019172ec598ce3f214d1e69adcc0e1a2 Set max_methods=1 (#4010)
+diff --git a/src/Plots.jl b/src/Plots.jl
+index fcf76991..5717a37e 100644
+--- a/src/Plots.jl
++++ b/src/Plots.jl
+@@ -3,6 +3,9 @@ module Plots
+ if isdefined(Base, :Experimental) && isdefined(Base.Experimental, Symbol("@optlevel"))
+     @eval Base.Experimental.@optlevel 1
+ end
++if isdefined(Base, :Experimental) && isdefined(Base.Experimental, Symbol("@max_methods"))
++    @eval Base.Experimental.@max_methods 1
++end
+```
+
+See https://github.com/JuliaPlots/Plots.jl/pull/4010 and, more importantly, upstream PR about module-wise `max_methods`: https://github.com/JuliaLang/julia/pull/43370.
+
+### Types DB project
+
+In this repo, I'm finishing filtering existentials when creating a Julia types DB. The DB is supposed to be used by `julia-sts` to sample subtypes of `Any` (or instantiations of type variables).
+
 ## 2023-03-22
 
 Spent whole day on fixing CI. On the way:
