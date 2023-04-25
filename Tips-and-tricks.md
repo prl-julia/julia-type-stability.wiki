@@ -1,3 +1,24 @@
+## Get Package Repo By Its Name
+
+```
+julia> using Pkg
+
+julia> general=Pkg.Registry.reachable_registries()[1]       # NOT PRETTY but normally should Just Work™
+Registry: "General" at "/home/artem/.julia/registries/General.toml":
+  uuid: 23338594-aafe-5451-b93e-139f81909106
+  repo: https://github.com/JuliaRegistries/General.git
+  git-tree-sha1: 998e28e3bb762887f738913272e235131e93de60
+  packages: 9170
+
+julia> uuid=findfirst(p -> p.name == "Multisets", general.pkgs)
+UUID("3b2b4ff1-bcff-5658-a3ee-dbcf1ce5ac09")
+
+julia> pkg_info=Pkg.Registry.registry_info(general[uuid])
+...
+julia> pkg_info.repo
+"https://github.com/scheinerman/Multisets.jl.git"
+```
+
 ## Reconstructing Julia Objects (types, methods, etc.)
 
 **Methods**. Assume you have the method name (`mf.name`) and module (`mf.module`). You can get the method:
