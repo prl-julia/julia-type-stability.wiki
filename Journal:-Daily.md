@@ -1,7 +1,12 @@
 # Spring 2023
 
-## 2023-04-25
+## 2023-04-26
 
+### Parametric Types for Types DB
+
+Finally, collecting parametrics is shipped in [`2eebf34`](https://github.com/prl-julia/julia-type-stability/commit/2eebf3456d8eee2aa86fb942236a9d6de7f54016). Figuring out the support in the resurrect script...
+
+## 2023-04-25
 
 ### Git histories project
 
