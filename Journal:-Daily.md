@@ -4,7 +4,9 @@
 
 Trying to build a DB for 10 packages: currently segfaulting on `Knet` while doing the analysis (after the test suite is done), in particular inside type inference (and even more precisely: in `subtype.c`!).
 
-I had to update `Knet` and `Flux` because the versions pinned in the 2021 paper didn't install anymore with today's Julia. As a countermeasure now, I may need to revert the version of Julia...
+I had to update `Knet` and `Flux` because the versions pinned in the 2021 paper didn't install anymore with today's Julia. As a countermeasure now, I may need to revert the version of Julia... In the meantime, proceeding without `Knet`... 
+
+I really need to start hooking up the DB into `StabilityCheck`. 
 
 ## 2023-04-26: Parametric Types for Types DB
 
