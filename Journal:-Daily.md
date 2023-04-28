@@ -1,8 +1,12 @@
 # Spring 2023
 
-## 2023-04-26
+## 2023-04-28: Types DB for 10 packages
 
-### Parametric Types for Types DB
+Trying to build a DB for 10 packages: currently segfaulting on `Knet` while doing the analysis (after the test suite is done), in particular inside type inference (and even more precisely: in `subtype.c`!).
+
+I had to update `Knet` and `Flux` because the versions pinned in the 2021 paper didn't install anymore with today's Julia. As a countermeasure now, I may need to revert the version of Julia...
+
+## 2023-04-26: Parametric Types for Types DB
 
 Finally, collecting parametrics is shipped in [`2eebf34`](https://github.com/prl-julia/julia-type-stability/commit/2eebf3456d8eee2aa86fb942236a9d6de7f54016). Figuring out the support in the resurrect script... 
 
