@@ -1,5 +1,9 @@
 # Spring 2023
 
+## 2023-05-01: resurrecting parametrics
+
+When I said "hooking up the DB into enumeration engine", I forgot that currently I have an intermediate step to try out: just resurrecting types (`julia-sts/scripts/resurrect-types.jl`). A try of resurrecting a DB from 10 packages quickly showed that parametrics are not really supported there. Need to work on it.
+
 ## 2023-04-28: Types DB for 10 packages
 
 Trying to build a DB for 10 packages: currently segfaulting on `Knet` while doing the analysis (after the test suite is done), in particular inside type inference (and even more precisely: in `subtype.c`!).
