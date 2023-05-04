@@ -1,5 +1,9 @@
 # Spring 2023
 
+## 2023-05-04: resurrecting types from top-10 works (incl. parametrics)
+
+After some fiddling with the algorithm for figuring out the package/module that a type originated from, all ~10K types from top-10 packages seem to be resurrecting all right.
+
 ## 2023-05-01: resurrecting parametrics
 
 When I said "hooking up the DB into enumeration engine", I forgot that currently I have an intermediate step to try out: just resurrecting types (`julia-sts/scripts/resurrect-types.jl`). A try of resurrecting a DB from 10 packages quickly showed that parametrics are not really supported there. Need to work on it.
