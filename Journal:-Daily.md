@@ -1,3 +1,7 @@
+# Summer 2023
+
+## 2023-07-21: [meta] moving to the new prl-julia server
+
 # Spring 2023
 
 ## 2023-05-04: resurrecting types from top-10 works (incl. parametrics)
