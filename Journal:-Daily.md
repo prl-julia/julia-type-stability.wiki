@@ -1,4 +1,24 @@
+# Winter 2023
+
+## 2023-11-27
+
+Jan&Jan are working on new approaches to exploring Julia's subtyping hierarchy, which remains unwieldy.
+
+Jan J repurposed julia-sts' exploration tool originally meant to discover method definitions in a given Julia module
+so that a user can "check the module for type stability". The update makes it into method and type dumping tool.
+Dubbed The Dumper.
+
+Jan V [wrote a parser in Java](https://github.com/janvitek/JuliaGenerable/) for the format of The Dumper to make it handier to explore the types. Jan V thinks that it should be possible to start generating types stability checks from these data alone. 
+Artem is sceptical because those types will still have plenty of existentials.
+
+**An interesting idea** Jan V floated at the meeting for fighting under-constrained types. Many possible input types are just wrong
+and the type inferencer will return `Union{}`. Imagine you have a "valid" input type (Artem: e.g. from tests). Is there a way to leverage that to make sure that we don't go for wrong inputs? Perhaps, we should look for types that "close" to the good one in the hierarchy? A neat example with a function taking `Vector{T} where T` and a "known good" type `T=Int` is easy to construct...
+
+Jan V's repository (see above) also have a beginning of a paper.
+
 # Summer 2023
+
+Artem's graduating in early Fall and moving to Purdue, so there'll be a break.
 
 ## 2023-07-21: [meta] moving to the new prl-julia server
 
