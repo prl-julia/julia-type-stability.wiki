@@ -1,5 +1,14 @@
 # Winter 2023
 
+## 2023-12-04
+
+Jan is improving his parser.
+
+Artem added a switch to enable printing of type stability checks in julia-sts. Jan wants the output to be reformatted to compose with parser. So, for a method `foo` being checked against input type `(Int, Bool)`, Jan wants 
+```julia
+function foo(::Int, ::Bool)
+```
+
 ## 2023-11-27
 
 Jan&Jan are working on new approaches to exploring Julia's subtyping hierarchy, which remains unwieldy.
